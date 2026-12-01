@@ -223932,6 +223932,79 @@
    "vram": 2525284,
    "unit": "ppu",
    "mode": "rom"
+  },
+  "func_00015094": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "ppc64",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "ps3",
+    "rom_sha1": "064c379309150a550d4d544f47c1a43cb0678b8f"
+   },
+   "symbols_sha256": "e251a9a7f8f8180dce4fc0b58dccb586ba34a9fe98180c22a108fdd0112d620b",
+   "recorded_at": 1796153646.4879863,
+   "attempt_id": 8589938151,
+   "source_sha256": "f10991979212c182b5e0eca6763de9349ba90b1587f87a28e6fa38537cb0e1f2",
+   "header_sha256": "e937e0ffbd46e7f98fb336276751bc4c9405b66a0c32b66a6b9672bc7e5e7c40",
+   "context_version": 2,
+   "compiler": {
+    "toolchain": "ps3sdk-420",
+    "flags": [
+     "-O2",
+     "-falign-functions=4"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ps3sdk-420",
+    "registry_sha256": "287c8cdf20048b92383eb70ace3d466687bd697bbb741c48ff7bec8c329886f2",
+    "install_sha256": null,
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "ps3",
+    "compiler": {
+     "toolchain": "ps3sdk-420",
+     "flags": [
+      "-O2",
+      "-falign-functions=4"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "064c379309150a550d4d544f47c1a43cb0678b8f",
+     "game_code": "",
+     "region": "Unknown region",
+     "byte_order": "elf"
+    },
+    "effective_command": [
+     "E:\\Developer\\SDK\\PS3SDK_4.75\\host-win32\\ppu\\bin\\ppu-lv2-gcc.exe",
+     "-c",
+     "-O2",
+     "-falign-functions=4",
+     "-IE:\\Developer\\SDK\\PS3SDK_4.75\\target\\ppu\\include",
+     "-IE:\\Developer\\SDK\\PS3SDK_4.75\\target\\common\\include",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "8156ca4c7052367a318e164a3277626d72ab2eaaeac86716f5b9173285df886f",
+    "context_sha256": "e937e0ffbd46e7f98fb336276751bc4c9405b66a0c32b66a6b9672bc7e5e7c40"
+   },
+   "target_sha256": "2c014990ba8c3dd7973e49e7d2158385c42cf94f6a5dabbe55008e88e7c89de6",
+   "relocations_sha256": "5f07115f708858516975d63775bbc603accf407c1f157f2b8db4f7563875e715",
+   "vram": 86164,
+   "unit": "ppu",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -226918,7 +226991,8 @@
   "3573a1e4edd38b5d22c4aad0fd3cc04e2c7fc152493b934eb2af4522d898db59": "extern s32 D_004CDBA0[];\nextern void func_002B3FB4(void *);\nvoid func_0037F3B4(void *s) { *(u32 *)((char *)s + 0x0) = (u32)&D_004CDBA0; func_002B3FB4(s); }\n",
   "415c978f1e36bc3c907f36a9e4471f735f2505968e8f078f2b116de789662363": "extern void func_00010534(void);\nvoid func_0037F3FC(void) { func_00010534(); }\n",
   "f0d78d10fb730b8f8249ddf1b69033b8bb40d1efc97fcd8ebacc2d6835223fd3": "volatile int dummy;\n__attribute__((noinline)) void func_0023D6CC(s64 a) { dummy = 1; }\n\nvoid func_0034C3B0(s64 a) {\n    func_0023D6CC(a - 0x30);\n}\n",
-  "84817a244f9e089227ecb77fe38318972ee61e2443da1b3a217568b2f78ac927": "volatile int stub;\n__attribute__((noinline)) void func_002686D8(unsigned int a) { stub = a; }\nextern void func_0029186C(u64);\nextern void func_0029181C();\n\nvoid func_00268864(u64 p) {\n    func_0029186C(p);\n    func_002686D8((u32)p);\n    func_0029181C();\n}\n"
+  "84817a244f9e089227ecb77fe38318972ee61e2443da1b3a217568b2f78ac927": "volatile int stub;\n__attribute__((noinline)) void func_002686D8(unsigned int a) { stub = a; }\nextern void func_0029186C(u64);\nextern void func_0029181C();\n\nvoid func_00268864(u64 p) {\n    func_0029186C(p);\n    func_002686D8((u32)p);\n    func_0029181C();\n}\n",
+  "f10991979212c182b5e0eca6763de9349ba90b1587f87a28e6fa38537cb0e1f2": "/* identical to func_00018F8C (matched), with its names changed by decompdecomp */\n/* identical to func_00010F34 (matched), with its names changed by decompdecomp */\nvoid func_00014F24(int a, u16 b) { *(volatile int *)0 = a + b; }\n\nvoid func_00015094(void) {\n    func_00014F24(1, (u16)-1);\n}\n"
  },
  "headers": {
   "e937e0ffbd46e7f98fb336276751bc4c9405b66a0c32b66a6b9672bc7e5e7c40": "/* context.h for SkyClimax: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"
