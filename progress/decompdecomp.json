@@ -21237,8 +21237,8 @@
   },
   "func_0037F3FC": {
    "vram": 3666940,
-   "best_score": 60,
-   "best_by": "restored"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "func_000F3ED0": {
    "vram": 999120,
@@ -95442,6 +95442,18 @@
   "2248272:2313808": {
    "vram": 2313808,
    "function": "func_00234E50",
+   "toolchain": "ps3sdk-420",
+   "flags": [
+    "-O1",
+    "-mtraceback=no",
+    "-falign-functions=4",
+    "-fexceptions"
+   ],
+   "timeout": 20
+  },
+  "3601404:3666940": {
+   "vram": 3666940,
+   "function": "func_0037F3FC",
    "toolchain": "ps3sdk-420",
    "flags": [
     "-O1",
