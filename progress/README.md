@@ -12,8 +12,8 @@ judge accepted them as matches.
 - **Compiler:** ps3sdk-420
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 2986 matching function(s), 568 best attempt(s)
-- **Completion:** 2,986 / 11,517 functions (25.9%). 341 set aside, excluded from completion.
+- **Progress:** 3762 matching function(s), 459 best attempt(s)
+- **Completion:** 3,762 / 11,519 functions (32.7%). 339 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder

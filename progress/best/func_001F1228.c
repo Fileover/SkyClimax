@@ -1,51 +1,44 @@
-extern u8 B_0153F850[];
-extern u8 B_015CDA1C[];
+typedef struct {
+    u8 pad0[0x688];
+    void *f688;
+} Obj15CDA1C;
 
-extern void func_00342600(u32, u32, u32, u32);
-extern void func_001EEB84(u32);
-extern void func_001EE14C(u32);
-extern void func_001EDDFC(u32);
-extern void func_001F0988(void *, u32);
+typedef struct {
+    u8 pad_big[0x8E854];
+    void *f8E854;
+} Global153F850;
 
-void func_001F1340(u32 a, u32 b, u32 c) {
-    func_00342600((u32)B_015CDA1C, a, b, c);
+extern Global153F850 B_0153F850;
+extern Obj15CDA1C B_015CDA1C;
+
+extern void _ext_side_effect(void);
+extern u8 func_001DC694(void);
+
+__attribute__((noinline)) void func_001EEB84(Obj15CDA1C *p) { (void)p; _ext_side_effect(); }
+__attribute__((noinline)) void func_001EE14C(Obj15CDA1C *p) { (void)p; _ext_side_effect(); }
+__attribute__((noinline)) void func_001EDDFC(Obj15CDA1C *p) { (void)p; _ext_side_effect(); }
+__attribute__((noinline)) s32 func_001F0660(Obj15CDA1C *p) { (void)p; _ext_side_effect(); return 0; }
+__attribute__((noinline)) void func_001F0988(Obj15CDA1C *p, u32 x) { (void)p; (void)x; _ext_side_effect(); }
+
+s32 func_001F12A4(void) {
+    if (func_001DC694() != 0) {
+        return func_001F0660(&B_015CDA1C);
+    }
+    if (B_0153F850.f8E854 != NULL) {
+        u32 p = (u32)&B_015CDA1C;
+        func_001EEB84((Obj15CDA1C *)p);
+        func_001EE14C((Obj15CDA1C *)p);
+        func_001EDDFC((Obj15CDA1C *)p);
+        return func_001F0660((Obj15CDA1C *)p);
+    }
+    return func_001F0660((Obj15CDA1C *)(u32)&B_015CDA1C);
 }
 
-void func_001F13A8(u32 *a, u32 *b) {
-    int i = *(int *)(B_0153F850 + 0xb8) - 1;
-    if (i < 0) {
-        i = *(int *)(B_0153F850 + 0xb4) - 1;
-    }
-    if (a) {
-        *a = *(u32 *)(B_0153F850 + i * 4 + 0xd4);
-    }
-    if (b) {
-        *b = *(u32 *)(B_0153F850 + 0xc4);
-    }
-}
-
-void func_001F13FC(u32 a, u32 b) {
-    if (a) *(u32 *)(B_0153F850 + 0x18E3F0) = a;
-    if (b) *(u32 *)(B_0153F850 + 0x18E3F4) = b;
-}
-
-s32 func_001F142C(u32 *p) {
-    s32 r = 0;
-    if (p != 0) {
-        u32 v = *(u32 *)(B_0153F850 + 0x14c);
-        if (v != 0) {
-            r = 1;
-            *p = v;
-        }
-    }
-    return r;
-}
-
-void func_001F1228(void *p, u32 x) {
-    if (*(u32 *)((u8 *)p + 0x688) != 0) {
-        func_001EEB84((u32)p);
-        func_001EE14C((u32)p);
-        func_001EDDFC((u32)p);
+void func_001F1228(Obj15CDA1C *p, u32 x) {
+    if (p->f688 != NULL) {
+        func_001EEB84(p);
+        func_001EE14C(p);
+        func_001EDDFC(p);
         if (x != 0) {
             func_001F0988(p, x);
         }

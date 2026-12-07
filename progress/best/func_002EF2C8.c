@@ -1,46 +1,50 @@
 extern void *D_004CD9D8;
-extern void *D_00559610[];
 extern u8 D_00559650[];
 extern const char STR_0046C188[];
 
-typedef struct Vtable {
-    void (*unk0)(void);
-    void (*callback)(void *self, u64 arg1, u32 arg2, u32 arg3, u32 arg4);
-} Vtable;
+typedef struct {
+    void *(*alloc)(void *self, u64 size, u32 tag, u32 arg3, u32 arg4);
+    void (*free)(void *self, void *ptr, u32 tag, u32 arg3, u32 arg4);
+} ManagerVtable;
 
-typedef struct Manager {
-    Vtable *vtable;
+typedef struct {
+    ManagerVtable *vtable;
 } Manager;
 
-typedef struct Obj {
+typedef struct {
+    u8 pad[8];
+    Manager *mgr;
+} ManagerHolder;
+
+extern ManagerHolder D_00559610;
+
+typedef struct {
     void *vtable;
     u8 pad[0x10c];
-    u32 field_110;
-} Obj;
+    void *field_110;
+} RamCache;
 
-void func_002EF0A4(Obj *obj, const char *str);
-void func_002EDD68(Obj *obj);
+void __attribute__((noinline)) func_002EF0A4(RamCache *obj, const char *str) {
+    *(volatile int *)obj = (int)str;
+}
 
-void func_002EF2C8(Obj *obj) {
-    u32 handle = obj->field_110;
+void __attribute__((noinline)) func_002EDD68(RamCache *obj) {
+    *(volatile int *)obj = 0;
+}
+
+void func_002EDD68_b(RamCache *obj) __attribute__((alias("func_002EDD68")));
+
+void func_002EF2C8(RamCache *obj) {
+    void *handle = obj->field_110;
     obj->vtable = &D_004CD9D8;
-    if (__builtin_expect(handle != 0, 1)) {
-        Manager *mgr = (Manager *)D_00559610[2];
-        mgr->vtable->callback(mgr, (u64)handle, 0x100c010c, 0, 0);
+    if (__builtin_expect(handle != NULL, 1)) {
+        Manager *mgr = D_00559610.mgr;
+        mgr->vtable->free(mgr, handle, 0x100c010c, 0, 0);
     }
-    if (__builtin_expect(D_00559650[0] == 0, 0)) {
-        func_002EF0A4(obj, STR_0046C188);
+    if (D_00559650[0] != 0) {
         func_002EDD68(obj);
         return;
     }
-    func_002EDD68(obj);
-}
-
-volatile int dummy;
-void __attribute__((noinline)) func_002EF0A4(Obj *obj, const char *str) {
-    dummy = (int)str;
-}
-
-void __attribute__((noinline)) func_002EDD68(Obj *obj) {
-    dummy = (int)obj;
+    func_002EF0A4(obj, STR_0046C188);
+    func_002EDD68_b(obj);
 }

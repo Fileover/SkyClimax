@@ -1,20 +1,44 @@
-extern u8 B_0153F850[];
-extern u8 B_015CDA1C[];
+typedef struct {
+    u8 pad0[0x688];
+    void *f688;
+} Obj15CDA1C;
 
-extern u32 func_001DC694(void);
-extern void func_001EEB84(u32);
-extern void func_001EE14C(u32);
-extern void func_001EDDFC(u32);
-extern u32 func_001F0660(u32);
+typedef struct {
+    u8 pad_big[0x8E854];
+    void *f8E854;
+} Global153F850;
 
-u32 func_001F12A4(void) {
-    if ((u8)func_001DC694() != 0) {
-        return func_001F0660((u32)B_015CDA1C);
+extern Global153F850 B_0153F850;
+extern Obj15CDA1C B_015CDA1C;
+
+extern void _ext_side_effect(void);
+extern u8 func_001DC694(void);
+
+__attribute__((noinline)) void func_001EEB84(Obj15CDA1C *p) { (void)p; _ext_side_effect(); }
+__attribute__((noinline)) void func_001EE14C(Obj15CDA1C *p) { (void)p; _ext_side_effect(); }
+__attribute__((noinline)) void func_001EDDFC(Obj15CDA1C *p) { (void)p; _ext_side_effect(); }
+__attribute__((noinline)) s32 func_001F0660(Obj15CDA1C *p) { (void)p; _ext_side_effect(); return 0; }
+__attribute__((noinline)) void func_001F0988(Obj15CDA1C *p, void *x) { (void)p; (void)x; _ext_side_effect(); }
+
+s32 func_001F12A4(void) {
+    if (func_001DC694() != 0) {
+        return func_001F0660(&B_015CDA1C);
     }
-    if (*(u32 *)(B_0153F850 + 0x8E854) != 0) {
-        func_001EEB84((u32)B_015CDA1C);
-        func_001EE14C((u32)B_015CDA1C);
-        func_001EDDFC((u32)B_015CDA1C);
+    if (B_0153F850.f8E854 != NULL) {
+        func_001EEB84(&B_015CDA1C);
+        func_001EE14C(&B_015CDA1C);
+        func_001EDDFC(&B_015CDA1C);
     }
-    return func_001F0660((u32)B_015CDA1C);
+    return func_001F0660(&B_015CDA1C);
+}
+
+void func_001F1228(Obj15CDA1C *p, void *x) {
+    if (p->f688 != NULL) {
+        func_001EEB84(p);
+        func_001EE14C(p);
+        func_001EDDFC(p);
+        if (x != NULL) {
+            func_001F0988(p, x);
+        }
+    }
 }

@@ -1,11 +1,24 @@
-extern void *D_004CD538;
-extern void *D_004CD4F0;
-extern void *D_004CAF80;
+extern char D_004CD538[];
+extern char D_004CD4F0[];
+extern char D_004CAF80[];
+extern char D_004CD2B0[];
 
-void func_000F4444(void *);
-void func_000F3ED0(void *);
+extern void func_000F4444(void *);
+extern void func_000F3ED0(u64);
+extern void func_000EA380(void *);
 
-struct Obj {
+typedef struct {
+    void * volatile vptr;
+} TopVol35;
+
+typedef union __attribute__((may_alias)) {
+    struct {
+        void *vptr;
+    } base;
+    void *vptr;
+} FacetUnion35;
+
+typedef struct __attribute__((may_alias)) {
     void *vtable;
     u32 unk4;
     void *p8;
@@ -13,15 +26,53 @@ struct Obj {
     void *p10;
     void *p14;
     void *p18;
-};
+} Mpunct35;
 
-void func_003549E8(struct Obj *self) {
-    *(volatile void **)&self->vtable = &D_004CD538;
-    self->vtable = &D_004CD4F0;
-    if (self->p8) func_000F4444(self->p8);
-    if (self->p10) func_000F4444(self->p10);
-    if (self->p14) func_000F4444(self->p14);
-    if (self->p18) func_000F4444(self->p18);
-    self->vtable = &D_004CAF80;
-    func_000F3ED0(self);
+void func_003549E8(u32 self_addr) {
+    Mpunct35 *mid = (Mpunct35 *)(unsigned long)self_addr;
+    ((TopVol35 *)mid)->vptr = D_004CD538;
+    mid->vtable = D_004CD4F0;
+    if (mid->p8) func_000F4444(mid->p8);
+    if (mid->p10) func_000F4444(mid->p10);
+    if (mid->p14) func_000F4444(mid->p14);
+    if (mid->p18) func_000F4444(mid->p18);
+    ((FacetUnion35 *)(u64)self_addr)->vptr = NULL;
+    ((FacetUnion35 *)(u64)self_addr)->base.vptr = D_004CAF80;
+    func_000F3ED0((u64)self_addr);
+}
+
+typedef struct {
+    void *vptr;
+    u32 f04;
+    void *f08;
+    u32 f0c;
+    u32 f10;
+    s32 f14;
+} CtypeFacet35;
+
+void func_00351B30(u32 self_addr) {
+    CtypeFacet35 *self = (CtypeFacet35 *)(unsigned long)self_addr;
+    self->vptr = D_004CD2B0;
+    if (self->f14 == 0) {
+        ((FacetUnion35 *)self)->vptr = NULL;
+        ((FacetUnion35 *)self)->base.vptr = D_004CAF80;
+        func_000F3ED0((u64)self_addr);
+        return;
+    }
+    func_000EA380(self->f08);
+    ((FacetUnion35 *)self)->vptr = NULL;
+    ((FacetUnion35 *)self)->base.vptr = D_004CAF80;
+    func_000F3ED0((u64)self_addr);
+}
+
+void func_00351A74(CtypeFacet35 *self) {
+    self->vptr = D_004CD2B0;
+    if (self->f14 == 0) {
+        ((FacetUnion35 *)self)->vptr = NULL;
+        ((FacetUnion35 *)self)->base.vptr = D_004CAF80;
+        return;
+    }
+    func_000EA380(self->f08);
+    ((FacetUnion35 *)self)->vptr = NULL;
+    ((FacetUnion35 *)self)->base.vptr = D_004CAF80;
 }

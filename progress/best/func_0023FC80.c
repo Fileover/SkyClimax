@@ -1,22 +1,29 @@
-extern u32 D_004CC330;
-void func_0023C8D0(void *);
+extern void *D_004CC330[];
+extern void func_0023C8D0(void *);
 
-typedef struct Elem {
-    struct ElemVtbl *vt;
+typedef struct Elem23FC Elem23FC;
+typedef struct {
+    void (*dtor)(Elem23FC *);
+} ElemVtbl23FC;
+struct Elem23FC {
+    ElemVtbl23FC *vt;
     u8 pad[0x90];
-} Elem;
+};
+typedef struct __attribute__((may_alias)) {
+    void *vtable;
+    u8 pad[0x20];
+    Elem23FC elems[8];
+} Obj23FC;
 
-typedef struct ElemVtbl {
-    void (*dtor)(Elem *);
-} ElemVtbl;
-
-void func_0023FC80(void *p) {
-    Elem *end = (Elem *)((char *)p + 0x4c4);
-    Elem *beg = (Elem *)((char *)p + 0x24);
-    *(u32 *)p = (u32)&D_004CC330;
-    while (end != beg) {
-        end = (Elem *)((char *)end - 0x94);
-        end->vt->dtor(end);
+void func_0023FC80(Obj23FC *self) {
+    Elem23FC *end = self->elems + 8;
+    Elem23FC *beg = self->elems;
+    self->vtable = D_004CC330;
+    if (beg != end) {
+        do {
+            --end;
+            end->vt->dtor(end);
+        } while (end != beg);
     }
-    func_0023C8D0(p);
+    func_0023C8D0(self);
 }

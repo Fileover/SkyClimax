@@ -10,9 +10,10 @@ machine code identical to the game. Nothing is approximated.
 
 | | |
 |---|---|
-| Functions matched | **3,149 / 11,858** (26.6%) |
-| Best attempts | 431 |
-| Compiler ranges | 824 |
+| Functions matched | **3,762 / 11,519** (32.7%) |
+| Best attempts | 459 |
+| Set aside (excluded) | 339 |
+| Compiler ranges | 9 |
 | Compiler | Sony PPU GCC (`ps3sdk-420`, SDK 4.20) |
 | Game SHA-1 | `064c379309150a550d4d544f47c1a43cb0678b8f` |
 
@@ -34,11 +35,13 @@ tracked here. Bring your own legally obtained copy of the game to continue the w
 
 ### Notes for contributors
 
-- The game was built with **two different epilogue orders**. `ld / mtlr / addi / blr` is reproduced with
-  `-O2 -fno-schedule-insns2`; `ld / addi / mtlr / blr` is reproduced with plain `-O2`. The manifest's
-  compiler ranges record which flag set each address needs.
-- The project default `-mminimal-toc` is wrong for many regions and grows the stack frame by 16 bytes.
-  Test `try_compiler` with `-O2 -falign-functions=4` before rewriting C that "looks right".
+- The project default is `-O2 -mtraceback=no -falign-functions=4 -fexceptions`. The manifest's nine
+  compiler ranges each add one further flag for their region: `-falign-loops=8`, `-O3` with
+  `-falign-loops=4`, `-ffast-math`, `-fno-strict-aliasing` or `-fno-schedule-insns`. Check the range
+  recorded for an address before rewriting C that "looks right".
+- `-mminimal-toc` is not used anywhere in this project; every range is built without it.
+- 339 functions are set aside and excluded from the completion count: hand-written assembly no compiler
+  emits, such as `sc` system calls. Their attempts stay in `best/`.
 - When the judge reports *"your TOC slot holds an address where the original's holds a constant"*, the
   original C used a literal, not a symbol. Read the value from the ELF at the address named in the
   disassembly and write it as a C literal.

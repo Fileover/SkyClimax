@@ -1,24 +1,47 @@
-extern u8 D_004CD538[];
-extern u8 D_004CD4F0[];
-extern u8 D_004CAF80[];
+extern u32 D_004CD538[];
+extern u32 D_004CD4F0[];
+extern u32 D_004CAF80[];
+extern void func_000F4444(void *) __attribute__((nothrow));
 
-void func_000F4444(void *);
+typedef struct {
+    u32 vptr;
+} Facet355068;
 
-struct Obj {
-    void *vtable;
-    u32 unk4;
-    void *p8;
-    u32 unkC;
-    void *p10;
-    void *p14;
-    void *p18;
-};
+typedef struct {
+    u32 vptr;
+    u32 f04;
+    void *f08;
+    u32 f0c;
+    void *f10;
+    void *f14;
+    void *f18;
+} Mpunct355068;
 
-void func_00355068(struct Obj *self) {
-    self->vtable = D_004CD4F0;
-    if (self->p8) func_000F4444(self->p8);
-    if (self->p10) func_000F4444(self->p10);
-    if (self->p14) func_000F4444(self->p14);
-    if (self->p18) func_000F4444(self->p18);
-    self->vtable = D_004CAF80;
+typedef struct {
+    u32 vptr;
+    u32 f04;
+    void *f08;
+    u32 f0c;
+    void *f10;
+    void *f14;
+    void *f18;
+} MpunctByname355068;
+
+static inline void dtor_facet(Facet355068 **p) {
+    (*p)->vptr = (u32)D_004CAF80;
+}
+
+static inline void dtor_mpunct(Mpunct355068 **p) {
+    Mpunct355068 *self = *p;
+    Facet355068 *f __attribute__((cleanup(dtor_facet))) = (Facet355068 *)self;
+    self->vptr = (u32)D_004CD4F0;
+    if (self->f08 != NULL) func_000F4444(self->f08);
+    if (self->f10 != NULL) func_000F4444(self->f10);
+    if (self->f14 != NULL) func_000F4444(self->f14);
+    if (self->f18 != NULL) func_000F4444(self->f18);
+}
+
+void func_00355068(MpunctByname355068 *self) {
+    Mpunct355068 *m __attribute__((cleanup(dtor_mpunct))) = (Mpunct355068 *)self;
+    self->vptr = (u32)D_004CD538;
 }

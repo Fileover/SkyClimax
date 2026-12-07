@@ -1,8 +1,8 @@
 extern u32 D_004C9960[];
 extern u32 D_004C9978[];
-void func_00154560(void *);
-void func_002B3FB4(void *);
-void func_000F3ED0(void *);
+extern void func_00154560(void *);
+extern void func_002B3FB4(void *);
+extern void func_000F3ED0(void *);
 
 typedef struct {
     u32 unk0;
@@ -12,26 +12,48 @@ typedef struct {
     } data;
     u32 size;
     u32 cap;
-} StdString;
+} StdString30A;
 
 typedef struct {
-    u32 *vptr;
-    StdString str;
-} S;
+    volatile u32 vptr;
+    StdString30A str;
+} Exc30A;
 
-void func_0030A7DC(S *s) {
-    volatile u32 *v = (volatile u32 *)s;
-    v[0] = (u32)D_004C9960;
-    v[0] = (u32)D_004C9978;
-    StdString *str = &s->str;
-    void *p1 = s;
-    void *p2 = s;
-    if (str->cap > 0xf) {
-        func_00154560(str->data.ptr);
+void func_0030A7DC(Exc30A *self) {
+    StdString30A *s = &self->str;
+    self->vptr = (u32)D_004C9960;
+    self->vptr = (u32)D_004C9978;
+    if (s->cap > 15) {
+        func_00154560(s->data.ptr);
     }
-    str->cap = 0xf;
-    str->data.buf[0] = 0;
-    str->size = 0;
-    func_002B3FB4(p1);
-    func_000F3ED0(p2);
+    s->cap = 15;
+    s->size = 0;
+    s->data.buf[0] = 0;
+    func_002B3FB4(self);
+    func_000F3ED0(self);
+}
+
+void func_0030A738(Exc30A *self) {
+    StdString30A *s = &self->str;
+    self->vptr = (u32)D_004C9960;
+    self->vptr = (u32)D_004C9978;
+    if (s->cap > 15) {
+        func_00154560(s->data.ptr);
+    }
+    s->cap = 15;
+    s->size = 0;
+    s->data.buf[0] = 0;
+    func_002B3FB4(self);
+}
+
+void func_0030A6A8(Exc30A *self) {
+    StdString30A *s = &self->str;
+    self->vptr = (u32)D_004C9978;
+    if (s->cap > 15) {
+        func_00154560(s->data.ptr);
+    }
+    s->cap = 15;
+    s->size = 0;
+    s->data.buf[0] = 0;
+    func_002B3FB4(self);
 }

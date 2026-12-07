@@ -9,19 +9,22 @@ typedef struct {
     u32 field_c;
 } Obj354974;
 
-void func_00354974(Obj354974 *this) {
-    this->vtable = (u32)&D_004CD580;
-    switch (this->field_8) {
+typedef void * __attribute__((may_alias)) ptr_ma;
+
+void func_00354974(Obj354974 *self) {
+    u64 base = (u64)self;
+    self->vtable = (u32)&D_004CD580;
+    switch (self->field_8) {
     case 0: break;
     default:
-        func_000F4444(this->field_8);
+        func_000F4444(self->field_8);
         break;
     }
-    switch (this->field_c) {
+    switch (self->field_c) {
     case 0: break;
     default:
-        func_000F4444(this->field_c);
+        func_000F4444(self->field_c);
         break;
     }
-    this->vtable = (u32)&D_004CAF80;
+    *(ptr_ma *)base = &D_004CAF80;
 }

@@ -1,8 +1,8 @@
 typedef struct {
     char pad[0x84];
-    void *unk84;
-    void *unk88;
-    void *unk8C;
+    s32 unk84;
+    s32 unk88;
+    s32 unk8C;
     char pad90[0x1C];
     void *unkAC;
     char padB0[0x30];
@@ -13,19 +13,19 @@ typedef struct {
     void *unk148;
 } S;
 
-void func_0012929C(void *);
-void func_000850C4(void *, s32);
-void func_0007D530(void *);
+extern s32 func_0012929C(u32);
+extern s32 func_000850C4(void *, u8);
+extern void func_0007D530(void *);
 
 void func_0007209C(S *s) {
-    if (__builtin_expect(s->unk84 != NULL, 0)) {
-        func_0012929C(s->unk84);
+    if (s->unk84 != 0) {
+        func_0012929C((u32)s->unk84);
     }
-    if (__builtin_expect(s->unk88 != NULL, 0)) {
-        func_0012929C(s->unk88);
+    if (s->unk88 != 0) {
+        func_0012929C((u32)s->unk88);
     }
-    if (__builtin_expect(s->unk8C != NULL, 0)) {
-        func_0012929C(s->unk8C);
+    if (__builtin_expect(s->unk8C != 0, 0)) {
+        func_0012929C((u32)s->unk8C);
     }
     func_000850C4(s->unkAC, 0);
     func_000850C4(s->unkE0, 0);

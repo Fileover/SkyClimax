@@ -1,17 +1,26 @@
-typedef struct { u32 f0; u32 f4; u32 f8; u32 fC; s64 fT; } DT;
-extern void func_001D217C(DT *);
+typedef struct {
+    u32 year;
+    u32 month;
+    u32 day;
+    u32 pad;
+    s64 ns;
+} DateTime1D2;
 
-DT *func_001D2794(u64 addr, s32 b) {
-    DT *p = (DT *)(u32)addr;
-    p->f4 = 1;
-    p->f8 = 1;
-    if (b < 0) {
-        s64 t = (s64)(-b) * 1000000000LL;
-        p->fT = -t;
+extern void dummy_ext(void *);
+__attribute__((noinline)) void func_001D217C(DateTime1D2 *p) {
+    dummy_ext(p);
+}
+
+DateTime1D2 *func_001D2794(u64 addr, s32 sec) {
+    DateTime1D2 *p = (DateTime1D2 *)(u32)addr;
+    if (sec >= 0) {
+        p->ns = (s64)sec * 1000000000LL;
     } else {
-        p->fT = (s64)b * 1000000000LL;
+        p->ns = -(s64)((u64)(s64)(-sec) * 1000000000ULL);
     }
-    p->f0 = 1970;
+    p->year = 1970;
+    p->day = 1;
+    p->month = 1;
     func_001D217C(p);
     return p;
 }

@@ -1,19 +1,40 @@
+typedef struct {
+    u32 vtable;
+    u32 pad;
+    u32 field_8;
+    u32 field_c;
+} Obj;
+
 extern u8 D_004CD580[];
 extern u8 D_004CAF80[];
 extern void func_000F4444(void *);
 extern void func_000F3ED0(void *);
 
-typedef struct {
-    void *vtable;
-    u32 pad;
-    void *p8;
-    void *pc;
-} Obj;
+void func_003548E8(void *self) {
+    Obj *o = (Obj *)self;
+    o->vtable = (u32)&D_004CD580;
+    switch (o->field_8) {
+    case 0: break;
+    default: func_000F4444((void *)o->field_8); break;
+    }
+    switch (o->field_c) {
+    case 0: break;
+    default: func_000F4444((void *)o->field_c); break;
+    }
+    *(u32 *)self = (u32)&D_004CAF80;
+    func_000F3ED0((void *)(u32)self);
+}
 
-void func_003548E8(Obj *self) {
-    self->vtable = D_004CD580;
-    if (self->p8) func_000F4444(self->p8);
-    if (self->pc) func_000F4444(self->pc);
-    self->vtable = D_004CAF80;
-    func_000F3ED0(self);
+void func_00354974(void *self) {
+    Obj *o = (Obj *)self;
+    o->vtable = (u32)&D_004CD580;
+    switch (o->field_8) {
+    case 0: break;
+    default: func_000F4444((void *)o->field_8); break;
+    }
+    switch (o->field_c) {
+    case 0: break;
+    default: func_000F4444((void *)o->field_c); break;
+    }
+    *(u32 *)self = (u32)&D_004CAF80;
 }

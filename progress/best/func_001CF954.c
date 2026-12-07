@@ -1,7 +1,13 @@
+typedef struct __attribute__((may_alias)) {
+    void *year;
+    void *month;
+    void *day;
+} Date;
+
 typedef struct {
     int pad0;
     union {
-        char *ptr;
+        const char *ptr;
         char buf[16];
     } u;
     int pad1;
@@ -11,20 +17,15 @@ typedef struct {
 extern const char STR_004582F8[];
 int func_002A4264(const char *str, const char *fmt, ...);
 
-u32 func_001CF954(u32 out, const String *str) {
+Date func_001CF954(const String *str) {
     int year;
     int month;
     int day;
     const char *s = (str->cap <= 15) ? str->u.buf : str->u.ptr;
 
     if (func_002A4264(s, STR_004582F8, &year, &month, &day) == 3) {
-        *(int *)(out + 4) = month;
-        *(int *)(out + 8) = day;
-        *(int *)(out + 0) = year;
+        return (Date){ (void *)year, (void *)month, (void *)day };
     } else {
-        *(int *)(out + 8) = 1;
-        *(int *)(out + 0) = 1900;
-        *(int *)(out + 4) = 1;
+        return (Date){ (void *)1900, (void *)1, (void *)1 };
     }
-    return out;
 }

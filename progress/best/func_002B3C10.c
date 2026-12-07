@@ -1,11 +1,15 @@
-extern u32 D_005715D0;
+extern void *D_005715D0;
 extern void func_002A7CAC(s32);
 extern void func_002A7C30(s32);
 
-u32 func_002B3C10(u32 val) {
-    u32 old;
+static inline void unlock(s32 *k) {
+    if (*k) func_002A7C30(1);
+}
+
+void *func_002B3C10(void *val) {
+    s32 lock __attribute__((cleanup(unlock))) = 0;
     func_002A7CAC(1);
-    old = D_005715D0;
+    void *old = D_005715D0;
     D_005715D0 = val;
     func_002A7C30(1);
     return old;

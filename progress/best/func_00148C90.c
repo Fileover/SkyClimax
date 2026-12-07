@@ -1,36 +1,34 @@
-void func_000F3ED0(void *);
-
-typedef struct {
+typedef struct __attribute__((may_alias)) {
     u32 unk;
     u32 start;
     u32 finish;
     u32 end;
-} Sub;
+} Vec90;
 
 typedef struct {
     u32 f0;
     u32 f4;
     u32 f8;
     u32 fc;
-    Sub sub;
-} Container;
+    Vec90 vec;
+} Container148;
 
-static inline void cleanup(Sub *sub) {
-    u32 start = sub->start;
-    if (sub->finish != start) {
-        sub->finish = start;
-    }
-    if (sub->finish) {
-        func_000F3ED0((void *)(u64)sub->finish);
-    }
-    sub->start = 0;
-    sub->finish = 0;
-    sub->end = 0;
-}
+extern void func_000F3ED0(void *);
 
-void func_00148C90(Container *s) {
-    s->f0 = 0;
+void func_00148C90(Container148 *s) {
+    Vec90 *vec = &s->vec;
+    u32 start;
     s->f8 = 0;
     s->fc = 0;
-    cleanup(&s->sub);
+    s->f0 = 0;
+    start = vec->start;
+    if (vec->finish != start) {
+        vec->finish = start;
+    }
+    if (vec->finish != 0) {
+        func_000F3ED0((void *)vec->finish);
+    }
+    vec->start = 0;
+    vec->finish = 0;
+    vec->end = 0;
 }
