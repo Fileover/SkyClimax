@@ -397,6 +397,85 @@
    "vram": 3459904,
    "unit": "ppu",
    "mode": "rom"
+  },
+  "func_00234E50": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "ppc64",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "ps3",
+    "rom_sha1": "064c379309150a550d4d544f47c1a43cb0678b8f"
+   },
+   "symbols_sha256": "7a11b498b019869d103d1bd4e4b9a5024d6520d3b338e938bf5c3e578d45bf8d",
+   "recorded_at": 1796610392.2186007,
+   "attempt_id": 4294971526,
+   "source_sha256": "50b71ef57dd2468f6e27a2e6bc4ccdceae5751a58625cc91994b3cff611a7f0f",
+   "header_sha256": "dd0e1ae3f57d23ad5c45879ae770be07f03821d068416f7d171af3206709b2a6",
+   "context_version": 2,
+   "compiler": {
+    "toolchain": "ps3sdk-420",
+    "flags": [
+     "-O1",
+     "-mtraceback=no",
+     "-falign-functions=4",
+     "-fexceptions"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ps3sdk-420",
+    "registry_sha256": "45e30c179576442c5ee7b917bdd40483f621c29b1caf88e254023e1a49c3efe9",
+    "install_sha256": null,
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "ps3",
+    "compiler": {
+     "toolchain": "ps3sdk-420",
+     "flags": [
+      "-O1",
+      "-mtraceback=no",
+      "-falign-functions=4",
+      "-fexceptions"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "064c379309150a550d4d544f47c1a43cb0678b8f",
+     "game_code": "",
+     "region": "Unknown region",
+     "byte_order": "elf"
+    },
+    "effective_command": [
+     "E:\\Developer\\SDK\\PS3SDK_4.75\\host-win32\\ppu\\bin\\ppu-lv2-gcc.exe",
+     "-c",
+     "-O1",
+     "-mtraceback=no",
+     "-falign-functions=4",
+     "-fexceptions",
+     "-IE:\\Developer\\SDK\\PS3SDK_4.75\\target\\ppu\\include",
+     "-IE:\\Developer\\SDK\\PS3SDK_4.75\\target\\common\\include",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "dd0e1ae3f57d23ad5c45879ae770be07f03821d068416f7d171af3206709b2a6"
+   },
+   "target_sha256": "616ad21a98fa7d0ccf05aa385f9786c41e38917470ad0b0a142f04b90e0bfeae",
+   "relocations_sha256": "6fc84684c5b32be714196ad4bc81c476d3f12d48b93a230c2c29ed593faf37cf",
+   "vram": 2313808,
+   "unit": "ppu",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -404,7 +483,8 @@
   "444b18c7602438ba83cadc10919dc1138bf47f337257efaf09cd585c9321f169": "/* identical to func_000F3E68 (matched), with its names changed by decompdecomp */\nextern void (*D_00565690)(u32);\n\nvoid func_000F43DC(u32 arg) {\n    void (*fp)(u32) = D_00565690;\n    if (arg) {\n        fp(arg);\n    }\n}\n",
   "22078261edb94bc42c7a478e1566754fd018c70e6f4f15894d38509cb4014cb6": "/* identical to func_000F3E68 (matched), with its names changed by decompdecomp */\nextern void (*D_00565690)(u32);\n\nvoid func_000F4444(u32 arg) {\n    void (*fp)(u32) = D_00565690;\n    if (arg) {\n        fp(arg);\n    }\n}\n",
   "6bb9d08f084f43ff4755e60e3a0d676fd557fd4c1d14f47345188150352b3d93": "/* identical to func_0015E2B0 (matched), with its names changed by decompdecomp */\nstruct Sub {\n    char pad[0x10];\n};\n\nstruct SubStruct {\n    struct Sub arr[32];\n    struct Sub extra;\n    char pad[0x318 - 0x210];\n    void *ptr;\n};\n\nextern void func_00018BC8(void *);\nextern void func_001A481C(void *);\n\nvoid func_00162510(char *s) {\n    struct SubStruct *sub = (struct SubStruct *)(s + 0xac);\n    struct Sub *p = sub->arr;\n    int i;\n\n    for (i = 0; i < 32; i++) {\n        func_00018BC8(p);\n        p++;\n    }\n\n    func_00018BC8(&sub->extra);\n    if (sub->ptr != 0) {\n        func_001A481C(&sub->ptr);\n        sub->ptr = 0;\n    }\n}\n",
-  "cba745f5d8856865be07a1c5fed2524db9c12c68e3423871ceb4800eeacae9d8": "typedef struct { unsigned char pad[0xb4]; unsigned int f; } S;\nextern void func_00255AE8(S *s);\nvoid func_0034CB40(S *s) { func_00255AE8(s->f); }\n"
+  "cba745f5d8856865be07a1c5fed2524db9c12c68e3423871ceb4800eeacae9d8": "typedef struct { unsigned char pad[0xb4]; unsigned int f; } S;\nextern void func_00255AE8(S *s);\nvoid func_0034CB40(S *s) { func_00255AE8(s->f); }\n",
+  "50b71ef57dd2468f6e27a2e6bc4ccdceae5751a58625cc91994b3cff611a7f0f": "typedef struct { unsigned char pad[0x1c]; unsigned int f; } S;\nextern void func_0024F7A0(S *s);\nvoid func_00234E50(S *s) { func_0024F7A0(s->f); }\n"
  },
  "headers": {
   "dd0e1ae3f57d23ad5c45879ae770be07f03821d068416f7d171af3206709b2a6": "/* context.h for SkyClimax: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Parameters block built on the stack by func_0001F28C/func_0001EC14 and consumed by\n * func_0001E380 (0x54 bytes).  Layout derived from func_0001F28C + func_0001E380. */\ntypedef struct {\n    u32 flags;          /* 0x00 */\n    u32 index;          /* 0x04 */\n    f32 v0, v1, v2;     /* 0x08 */\n    f32 v3, v4, v5;     /* 0x14 */\n    f32 v6, v7, v8;     /* 0x20 */\n    u32 s0, s1, s2, s3, s4; /* 0x2c..0x3c, 1.0f bit patterns */\n    u32 p40, p44;       /* 0x40 */\n    u32 p48;            /* 0x48 */\n    u32 p4c;            /* 0x4c */\n    f32 f50;            /* 0x50 */\n} EffectConfig;\n"
