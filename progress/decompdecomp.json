@@ -21244,6 +21244,11 @@
    "vram": 999120,
    "matched_by": "autopilot",
    "readable": false
+  },
+  "func_000F43DC": {
+   "vram": 1000412,
+   "matched_by": "autopilot",
+   "readable": false
   }
  },
  "layout": [
@@ -95379,6 +95384,18 @@
    "timeout": 20,
    "function": "func_000F3ED0",
    "vram": 999120
+  },
+  "934876:1000412": {
+   "function": "func_000F43DC",
+   "vram": 1000412,
+   "toolchain": "ps3sdk-420",
+   "flags": [
+    "-O2",
+    "-mtraceback=no",
+    "-falign-functions=4",
+    "-fno-schedule-insns"
+   ],
+   "timeout": 20
   }
  }
 }
