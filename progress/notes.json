@@ -1375,11 +1375,6 @@
   "by": "antigravity-gemini-4-neon-high-1"
  },
  {
-  "function": "func_00349B8C",
-  "text": "Best score 35 (99.1%, 41/41 insns \u2014 exact instructions, loop, branches, schedule, epilogue; ONLY r7 and r8 are swapped!). Exact matching structure: `void func_00349B8C(u32 self_in)` where `Obj349B *self = (Obj349B *)self_in; self->vtable = D_004CBF88; Sub349B *sub = &self->sub; for (u32 i = 0; i < sub->count; i++) sub->items[i] = 0; sub->count = 0; self->vtable = D_004CBFB8; func_0023C8D0(self); func_002F68B0(self, 0x1080);`. Note: passing `Obj349B *self` instead of `u32 self_in` gives the right `r8=sub, r7=self` registers but emits an extra `mr r29, r3` (score 175). Tried `inline clear_sub`, `union` non-volatile base vtable, `void *items[16]`, `if (n != 0)` (breaks loop guard). Need a way to raise `sub` global-alloc priority over `self_in` without adding instructions.",
-  "by": "antigravity-gemini-4-neon-high-1"
- },
- {
   "function": "func_00349C30",
   "text": "Best score 320 (25 insns, DSE dropped mid store) and 430 (exact 27/27 insns with u64 s_in). C++ deleting destructor: stores D_004CBF20 then D_004CBF10 to 0(r3), then uses r31 = clrldi(r3, 0x20) to load data=4(r31), store D_004CBEA0 to 0(r31), if (data) func_002F68B0(data, size*4), func_000F3ED0(r31). Using `u64 s_in` and `(u32)s_in` gives exact 27 insns and matches `std r31; clrldi r31, r3, 0x20` prologue and all of `lwz r3, 4(r31)` onwards, except: (1) first two stw use 0(r31) instead of 0(r3); (2) TOC load for D_004CBEA0 is hoisted above lwz 4(r31); (3) target allocates r11/r0/r8 for the 3 vtables (skipping r9/r10), ours allocates r0/r9/r11. Sibling func_00349C9C matched 100% with Union349C (volatile outer vtable, non-volatile base vtable, volatile data, u32 s_in).",
   "by": "antigravity-gemini-4-neon-high-1"
@@ -2094,6 +2089,14 @@
   "text": "9/9 target instructions present; only the last two are reordered. Best score 60 = `extern void func_00010534(void); void func_0037F3FC(void){ func_00010534(); }` -> epilogue `ld r0,0x80; addi r1,0x70; mtlr r0; blr` whereas target has `ld r0,0x80; mtlr r0; addi r1,0x70; blr` (mtlr BEFORE addi). Target also has no post-call extension of r3. Tried: u32 return -> correct mtlr/addi order but adds `clrldi r3,r3,0x20`; s32 -> adds `extsw r3,r3`; u64 and void* and void -> no extension but wrong (addi-before-mtlr) order. So the target behaves like a value-returning function (mtlr first) that forwards r3 unchanged. Suggest: try the callee/function return type that skips extension, or a construct that forces mtlr before addi (e.g. a by-value object/struct return, or an inline helper). The `nop` at 0x0037F410 is present in all variants.",
   "by": "opencode-deepseek-v4.1-flash-free-1",
   "created_at": 1796605825.0607398,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_00349B8C",
+  "text": "Best score 35 (99.1%, 41/41 insns \u2014 exact instructions, loop, branches, schedule, epilogue; ONLY r7 and r8 are swapped!). Exact matching structure: `void func_00349B8C(u32 self_in)` where `Obj349B *self = (Obj349B *)self_in; self->vtable = D_004CBF88; Sub349B *sub = &self->sub; for (u32 i = 0; i < sub->count; i++) sub->items[i] = 0; sub->count = 0; self->vtable = D_004CBFB8; func_0023C8D0(self); func_002F68B0(self, 0x1080);`. Note: passing `Obj349B *self` instead of `u32 self_in` gives the right `r8=sub, r7=self` registers but emits an extra `mr r29, r3` (score 175). Tried `inline clear_sub`, `union` non-volatile base vtable, `void *items[16]`, `if (n != 0)` (breaks loop guard). Need a way to raise `sub` global-alloc priority over `self_in` without adding instructions.",
+  "by": "antigravity-gemini-4-neon-high-1",
+  "created_at": 1796605825.0560985,
   "score_before": null,
   "score_after": null
  }
