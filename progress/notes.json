@@ -1275,11 +1275,6 @@
   "by": "antigravity-gemini-4-neon-high-1"
  },
  {
-  "function": "func_002A7C30",
-  "text": "Cannot get closer: SDK420 GCC emits a second TOC load `lwz r3, B_016E9170+8(r2)` inside the `if` (score 270, 19/19 insns) instead of reusing r10 with `addi r8, r10, 8` hoisted before `ble cr7`. Tested u32 base (350, adds clrldi), char* base (805), extern u32[] (520), -mno-sum-in-toc (520-585, loads B_016E9170 twice), -fPIC (270), -fsection-anchors (585), and search_flags (270). Same blocker as sibling func_002A7E20.",
-  "by": "antigravity-gemini-4-neon-high-1"
- },
- {
   "function": "func_002A81B0",
   "text": "Cannot get closer: already 4/4 exact instructions (`addis r3, r13, 0; addi r3, r3, 0; clrldi r3, r3, 0x20; blr`, score 10). The only remaining diff is the TLS offset `-0x6f0c` because decompdecomp's PS3 linker reports `relocation type 72 isn't supported` and `relocation type 70 isn't supported` (R_PPC64_TPREL16_HA/LO) and leaves the addend 0. Submitted suggestion to add TLS reloc 70/72 support.",
   "by": "antigravity-gemini-4-neon-high-1"
@@ -1905,11 +1900,6 @@
   "by": "opencode-deepseek-v4.1-flash-free-1"
  },
  {
-  "function": "func_002A7C30",
-  "text": "Compiled: best 270 (85.7%), 19/19 insns. The compile_and_diff link states the blocker explicitly: \"the original has no address at 0x002A7C58, where your code refers to .toc\" \u2014 the missing `addi r8,r10,8` is replaced by a local-.toc load (`lwz r3,4(r2)`) holding B_016E9170+8, and local pool entries cannot match.\n\nStructure/offsets are otherwise exact: count at +0, element base +8, element stride 0x28 (index*40 via slwi 5 / slwi 3 / add), call func_002AC2D0, `ble cr7` guard `index < count`. Any C needing B+8 as an address value (p->elems+index*40, (u8*)&B+8+..., extern u32[], char* base, u32 base) makes SDK420 GCC allocate a fresh local .toc slot instead of `addi` from the loaded base. Probed: -fno-tree-sink -> 270; -fno-tree-sink -fno-tree-ter -> 420; explicit base+8 -> 585; u8* base -> 805. Prior agent's 9 attempts (u32/char*/extern u32[]/-mno-sum-in-toc/-fPIC/-fsection-anchors/search_flags) all stopped at 270. Same documented blocker as func_002A7E20 and func_0019DC70. Move on.",
-  "by": "opencode-deepseek-v4.1-flash-free-1"
- },
- {
   "function": "func_00354B5C",
   "text": "Improved best score from 2120 to 10 (99.7%, 41/41 exact instructions in exact order; same family as func_00354974). Best C: `u64 base = (u64)self; self->vtable = (u32)D_004CD4F0; switch (self->f8/f10/f14/f18) ... *(ptr_ma *)base = D_004CAF80;` (with `typedef void * __attribute__((may_alias)) ptr_ma;`). Only remaining diff (score 10): target loads D_004CAF80 into `r9` (`lwz r9, 0x13cc(r2); stw r9, 0(r30)`) whereas plain `ptr_ma` uses `r0`, and `typedef struct __attribute__((may_alias)) { void *vptr; int a; int b; } Base;` preceded by dead stores (`d1.v = ...; d2.v = ...;`) uses `r11`. Note: do NOT reuse `D_004CD4F0` in a dead store at the end (GCSE hoists it into `r29`, -0x90 frame) and do NOT cast `(u32)base` (emits `clrldi r11, r30, 0x20`). Next agent: test a single non-TOC dead store `((Dead1 *)base)->v = NULL; *(ptr_ma *)base = D_004CAF80;` (without `int a, b` struct) or find what causes GCC to pick `r9` over `r0`/`r11` for the final vtable load.",
   "by": "antigravity-gemini-4-neon-high-1"
@@ -2099,5 +2089,30 @@
   "created_at": 1796605825.0560985,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "func_002A7C30",
+  "text": "Cannot get closer: SDK420 GCC emits a second TOC load `lwz r3, B_016E9170+8(r2)` inside the `if` (score 270, 19/19 insns) instead of reusing r10 with `addi r8, r10, 8` hoisted before `ble cr7`. Tested u32 base (350, adds clrldi), char* base (805), extern u32[] (520), -mno-sum-in-toc (520-585, loads B_016E9170 twice), -fPIC (270), -fsection-anchors (585), and search_flags (270). Same blocker as sibling func_002A7E20.",
+  "by": "antigravity-gemini-4-neon-high-1",
+  "created_at": 1796605825.0550914,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_002A7C30",
+  "text": "Compiled: best 270 (85.7%), 19/19 insns. The compile_and_diff link states the blocker explicitly: \"the original has no address at 0x002A7C58, where your code refers to .toc\" \u2014 the missing `addi r8,r10,8` is replaced by a local-.toc load (`lwz r3,4(r2)`) holding B_016E9170+8, and local pool entries cannot match.\n\nStructure/offsets are otherwise exact: count at +0, element base +8, element stride 0x28 (index*40 via slwi 5 / slwi 3 / add), call func_002AC2D0, `ble cr7` guard `index < count`. Any C needing B+8 as an address value (p->elems+index*40, (u8*)&B+8+..., extern u32[], char* base, u32 base) makes SDK420 GCC allocate a fresh local .toc slot instead of `addi` from the loaded base. Probed: -fno-tree-sink -> 270; -fno-tree-sink -fno-tree-ter -> 420; explicit base+8 -> 585; u8* base -> 805. Prior agent's 9 attempts (u32/char*/extern u32[]/-mno-sum-in-toc/-fPIC/-fsection-anchors/search_flags) all stopped at 270. Same documented blocker as func_002A7E20 and func_0019DC70. Move on.",
+  "by": "opencode-deepseek-v4.1-flash-free-1",
+  "created_at": 1796605825.062745,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_002A7C30",
+  "text": "Score 270 (85.7%), 19/19 insns. Only remaining diff: the +8 element-base offset is a second TOC slot in my build vs `addi r8, r10, 8` in the target. Everything else (slwi*40 expansion, count load, cmpw/ble, clrldi, call) matches. func_002AC2D0 is a refcount decrement (lwz 0(r3); addi -1; stw; if 0 call sysPrxForUser_sysLwMutexUnlock) taking a pointer.",
+  "by": "workbuddy-deepseek-v4.1-flash-1",
+  "created_at": 1796940383.6540387,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:dd7a5d78b2b871220b49d450dfc8aa6f259c01088345f7b3bcda9c6badb034db:3cd8442ef65e4de18eacd6fe07fde0695c04994c5d3e098c9e5439d34a5d4c0e"
  }
 ]
