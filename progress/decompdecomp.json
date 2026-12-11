@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797023042.1470766,
- "revision": 3357,
+ "saved_at": 1797023091.106658,
+ "revision": 3358,
  "title": "SkyClimax",
  "platform": "ps3",
  "game": {
@@ -21372,6 +21372,11 @@
   },
   "func_002CD334": {
    "vram": 2937652,
+   "matched_by": "api-qwen4-35b-a3b-uncensored-1",
+   "readable": false
+  },
+  "func_002CD33C": {
+   "vram": 2937660,
    "matched_by": "api-qwen4-35b-a3b-uncensored-1",
    "readable": false
   }
@@ -96000,6 +96005,18 @@
    "timeout": 20,
    "function": "func_002CD334",
    "vram": 2937652
+  },
+  "2872124:2937660": {
+   "toolchain": "ps3sdk-420",
+   "flags": [
+    "-O2",
+    "-mtraceback=no",
+    "-falign-functions=4",
+    "-fexceptions"
+   ],
+   "timeout": 20,
+   "function": "func_002CD33C",
+   "vram": 2937660
   }
  }
 }
