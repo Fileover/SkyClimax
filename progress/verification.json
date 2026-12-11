@@ -3095,6 +3095,85 @@
    "vram": 2937696,
    "unit": "ppu",
    "mode": "rom"
+  },
+  "func_002CD368": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "ppc64",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "ps3",
+    "rom_sha1": "064c379309150a550d4d544f47c1a43cb0678b8f"
+   },
+   "symbols_sha256": "6b4d7ab9361b24c3a190705a805ebae7acda94f0a6932a89c8992d99838e278d",
+   "recorded_at": 1797023089.5411124,
+   "attempt_id": 4294973717,
+   "source_sha256": "5c2d335f774b6430a2f402941671828911a8a38356eb9933ca18c31bb5af3ad7",
+   "header_sha256": "d6293f99d15df13653025147e990f66cc8a2fae3bcea901c0a9553701b5774c3",
+   "context_version": 3,
+   "compiler": {
+    "toolchain": "ps3sdk-420",
+    "flags": [
+     "-O2",
+     "-mtraceback=no",
+     "-falign-functions=4",
+     "-fexceptions"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ps3sdk-420",
+    "registry_sha256": "45e30c179576442c5ee7b917bdd40483f621c29b1caf88e254023e1a49c3efe9",
+    "install_sha256": null,
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "ps3",
+    "compiler": {
+     "toolchain": "ps3sdk-420",
+     "flags": [
+      "-O2",
+      "-mtraceback=no",
+      "-falign-functions=4",
+      "-fexceptions"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "064c379309150a550d4d544f47c1a43cb0678b8f",
+     "game_code": "",
+     "region": "Unknown region",
+     "byte_order": "elf"
+    },
+    "effective_command": [
+     "E:\\Developer\\SDK\\PS3SDK_4.75\\host-win32\\ppu\\bin\\ppu-lv2-gcc.exe",
+     "-c",
+     "-O2",
+     "-mtraceback=no",
+     "-falign-functions=4",
+     "-fexceptions",
+     "-IE:\\Developer\\SDK\\PS3SDK_4.75\\target\\ppu\\include",
+     "-IE:\\Developer\\SDK\\PS3SDK_4.75\\target\\common\\include",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "c1459adecb873be8655ced6da086bd4153fed6af56ec31174c0a7314bf1b4638",
+    "context_sha256": "d6293f99d15df13653025147e990f66cc8a2fae3bcea901c0a9553701b5774c3"
+   },
+   "target_sha256": "7cb8e2239f6d351c8738bb69d6b3a481fe4d9ee3fd31d4c77e4784a6d83a0f52",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2937704,
+   "unit": "ppu",
+   "mode": "rom"
   }
  },
  "sources": {
