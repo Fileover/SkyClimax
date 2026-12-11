@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796978787.1968834,
- "revision": 3132,
+ "saved_at": 1796993585.3557496,
+ "revision": 3275,
  "title": "SkyClimax",
  "platform": "ps3",
  "game": {
@@ -21278,6 +21278,11 @@
   "func_002A7CAC": {
    "vram": 2784428,
    "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_001ADBF4": {
+   "vram": 1760244,
+   "matched_by": "api-otter-alpha-1",
    "readable": false
   }
  },
@@ -93703,6 +93708,60 @@
    "address": 3673568,
    "size": 32,
    "kind": "func"
+  },
+  {
+   "name": "gIdentityMatrix",
+   "address": 4013832,
+   "size": 72,
+   "kind": "data"
+  },
+  {
+   "name": "vtable_std_locale_facet",
+   "address": 5025664,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gFiosAllocator",
+   "address": 5608976,
+   "size": 64,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneBounds",
+   "address": 21078488,
+   "size": 184,
+   "kind": "bss"
+  },
+  {
+   "name": "gPlayerSingleton",
+   "address": 21591736,
+   "size": 12092,
+   "kind": "bss"
+  },
+  {
+   "name": "g_item_manager",
+   "address": 21765108,
+   "size": 456,
+   "kind": "bss"
+  },
+  {
+   "name": "gAppContext",
+   "address": 22017952,
+   "size": 65536,
+   "kind": "bss"
+  },
+  {
+   "name": "gGameStateBlock",
+   "address": 22280272,
+   "size": 12,
+   "kind": "bss"
+  },
+  {
+   "name": "g_gcm_context",
+   "address": 24032828,
+   "size": 4,
+   "kind": "bss"
   }
  ],
  "set_aside": [
@@ -95623,6 +95682,18 @@
    "timeout": 20,
    "function": "func_002A7CAC",
    "vram": 2784428
+  },
+  "1694708:1760244": {
+   "toolchain": "ps3sdk-420",
+   "flags": [
+    "-O2",
+    "-mtraceback=no",
+    "-falign-functions=4",
+    "-fexceptions"
+   ],
+   "timeout": 20,
+   "function": "func_001ADBF4",
+   "vram": 1760244
   }
  }
 }

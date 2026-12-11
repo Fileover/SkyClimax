@@ -16,6 +16,9 @@ typedef volatile u16 vu16;
 typedef volatile u32 vu32;
 typedef volatile s32 vs32;
 typedef int s32_bool;
+typedef struct {
+    f32 angle;
+} FloatParam;
 
 #define NULL ((void *)0)
 #define TRUE 1
