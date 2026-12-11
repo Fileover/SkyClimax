@@ -21269,6 +21269,11 @@
    "vram": 482204,
    "matched_by": "autopilot",
    "readable": false
+  },
+  "func_000E5F60": {
+   "vram": 941920,
+   "matched_by": "autopilot",
+   "readable": false
   }
  },
  "layout": [
@@ -95589,6 +95594,18 @@
    "timeout": 20,
    "function": "func_00075B9C",
    "vram": 482204
+  },
+  "876384:941920": {
+   "toolchain": "ps3sdk-420",
+   "flags": [
+    "-O2",
+    "-mtraceback=no",
+    "-falign-functions=4",
+    "-fexceptions"
+   ],
+   "timeout": 20,
+   "function": "func_000E5F60",
+   "vram": 941920
   }
  }
 }

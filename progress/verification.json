@@ -1278,6 +1278,85 @@
    "vram": 482204,
    "unit": "ppu",
    "mode": "rom"
+  },
+  "func_000E5F60": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "ppc64",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "ps3",
+    "rom_sha1": "064c379309150a550d4d544f47c1a43cb0678b8f"
+   },
+   "symbols_sha256": "7a11b498b019869d103d1bd4e4b9a5024d6520d3b338e938bf5c3e578d45bf8d",
+   "recorded_at": 1796978735.2919908,
+   "attempt_id": 4294973025,
+   "source_sha256": "f42aa1c360cb779cb5eecec7832cf8168f0aafb55252b243c3ee5755082676b6",
+   "header_sha256": "dd0e1ae3f57d23ad5c45879ae770be07f03821d068416f7d171af3206709b2a6",
+   "context_version": 2,
+   "compiler": {
+    "toolchain": "ps3sdk-420",
+    "flags": [
+     "-O2",
+     "-mtraceback=no",
+     "-falign-functions=4",
+     "-fexceptions"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ps3sdk-420",
+    "registry_sha256": "45e30c179576442c5ee7b917bdd40483f621c29b1caf88e254023e1a49c3efe9",
+    "install_sha256": null,
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "ps3",
+    "compiler": {
+     "toolchain": "ps3sdk-420",
+     "flags": [
+      "-O2",
+      "-mtraceback=no",
+      "-falign-functions=4",
+      "-fexceptions"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "064c379309150a550d4d544f47c1a43cb0678b8f",
+     "game_code": "",
+     "region": "Unknown region",
+     "byte_order": "elf"
+    },
+    "effective_command": [
+     "E:\\Developer\\SDK\\PS3SDK_4.75\\host-win32\\ppu\\bin\\ppu-lv2-gcc.exe",
+     "-c",
+     "-O2",
+     "-mtraceback=no",
+     "-falign-functions=4",
+     "-fexceptions",
+     "-IE:\\Developer\\SDK\\PS3SDK_4.75\\target\\ppu\\include",
+     "-IE:\\Developer\\SDK\\PS3SDK_4.75\\target\\common\\include",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "c1459adecb873be8655ced6da086bd4153fed6af56ec31174c0a7314bf1b4638",
+    "context_sha256": "dd0e1ae3f57d23ad5c45879ae770be07f03821d068416f7d171af3206709b2a6"
+   },
+   "target_sha256": "2349c7b874a4a72164103c0f5e7998c97b3834c9e0f1930f4e3d7bf42c7ddf1a",
+   "relocations_sha256": "8522ee0df1973bff47a0cfd6f56971f07960555fcca889e1497928799f5c93c1",
+   "vram": 941920,
+   "unit": "ppu",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -1296,7 +1375,8 @@
   "e3cb1ff69f98d0a6692f7a4811ba8b1f291082cd0f70b780659dd92ed91fcf19": "typedef struct {\n    char pad[0x84];\n    u32 arr84[3];\n    char pad90[0x1C];\n    void *unkAC;\n    char padB0[0x30];\n    void *unkE0;\n    char padE4[0x30];\n    void *unk114;\n    char pad118[0x30];\n    void *unk148;\n} S;\n\nextern s32 func_0012929C(u32);\nextern s32 func_000850C4(void *, u8);\nextern void func_0007D530(void *);\n\nvoid func_0007209C(S *s) {\n    int i;\n    for (i = 0; i < 3; i++) {\n        if (s->arr84[i] != 0)\n            func_0012929C(s->arr84[i]);\n    }\n    func_000850C4(s->unkAC, 0);\n    func_000850C4(s->unkE0, 0);\n    func_000850C4(s->unk114, 0);\n    func_0007D530(s->unk148);\n}\n",
   "3627e8db0e95c53c77888efc35bad13dd940b5716f590deaf0898d48c0dc1396": "/* identical to func_0007209C (matched), with its names changed by decompdecomp */\ntypedef struct {\n    char pad[0x84];\n    u32 arr84[3];\n    char pad90[0x1C];\n    void *unkAC;\n    char padB0[0x30];\n    void *unkE0;\n    char padE4[0x30];\n    void *unk114;\n    char pad118[0x30];\n    void *unk148;\n} S;\n\nextern s32 func_0012929C(u32);\nextern s32 func_000850C4(void *, u8);\nextern void func_0007D530(void *);\n\nvoid func_000759FC(S *s) {\n    int i;\n    for (i = 0; i < 3; i++) {\n        if (s->arr84[i] != 0)\n            func_0012929C(s->arr84[i]);\n    }\n    func_000850C4(s->unkAC, 0);\n    func_000850C4(s->unkE0, 0);\n    func_000850C4(s->unk114, 0);\n    func_0007D530(s->unk148);\n}\n",
   "964b6b554b6e36ee29c2296ac4035aa25fd2058f156cd71e9ec65532ae3c37d9": "/* identical to func_0007209C (matched), with its names changed by decompdecomp */\ntypedef struct {\n    char pad[0x84];\n    u32 arr84[3];\n    char pad90[0x1C];\n    void *unkAC;\n    char padB0[0x30];\n    void *unkE0;\n    char padE4[0x30];\n    void *unk114;\n    char pad118[0x30];\n    void *unk148;\n} S;\n\nextern s32 func_0012929C(u32);\nextern s32 func_000850C4(void *, u8);\nextern void func_0007D530(void *);\n\nvoid func_00075ACC(S *s) {\n    int i;\n    for (i = 0; i < 3; i++) {\n        if (s->arr84[i] != 0)\n            func_0012929C(s->arr84[i]);\n    }\n    func_000850C4(s->unkAC, 0);\n    func_000850C4(s->unkE0, 0);\n    func_000850C4(s->unk114, 0);\n    func_0007D530(s->unk148);\n}\n",
-  "ecd101d256c25892111ed0cd6ac5dd0ae3b3156724c4741a0c09dddf84484488": "/* identical to func_0007209C (matched), with its names changed by decompdecomp */\ntypedef struct {\n    char pad[0x84];\n    u32 arr84[3];\n    char pad90[0x1C];\n    void *unkAC;\n    char padB0[0x30];\n    void *unkE0;\n    char padE4[0x30];\n    void *unk114;\n    char pad118[0x30];\n    void *unk148;\n} S;\n\nextern s32 func_0012929C(u32);\nextern s32 func_000850C4(void *, u8);\nextern void func_0007D530(void *);\n\nvoid func_00075B9C(S *s) {\n    int i;\n    for (i = 0; i < 3; i++) {\n        if (s->arr84[i] != 0)\n            func_0012929C(s->arr84[i]);\n    }\n    func_000850C4(s->unkAC, 0);\n    func_000850C4(s->unkE0, 0);\n    func_000850C4(s->unk114, 0);\n    func_0007D530(s->unk148);\n}\n"
+  "ecd101d256c25892111ed0cd6ac5dd0ae3b3156724c4741a0c09dddf84484488": "/* identical to func_0007209C (matched), with its names changed by decompdecomp */\ntypedef struct {\n    char pad[0x84];\n    u32 arr84[3];\n    char pad90[0x1C];\n    void *unkAC;\n    char padB0[0x30];\n    void *unkE0;\n    char padE4[0x30];\n    void *unk114;\n    char pad118[0x30];\n    void *unk148;\n} S;\n\nextern s32 func_0012929C(u32);\nextern s32 func_000850C4(void *, u8);\nextern void func_0007D530(void *);\n\nvoid func_00075B9C(S *s) {\n    int i;\n    for (i = 0; i < 3; i++) {\n        if (s->arr84[i] != 0)\n            func_0012929C(s->arr84[i]);\n    }\n    func_000850C4(s->unkAC, 0);\n    func_000850C4(s->unkE0, 0);\n    func_000850C4(s->unk114, 0);\n    func_0007D530(s->unk148);\n}\n",
+  "f42aa1c360cb779cb5eecec7832cf8168f0aafb55252b243c3ee5755082676b6": "/* identical to func_000E51E8 (matched), with its names changed by decompdecomp */\ntypedef struct \n{\n  f32 x;\n  f32 y;\n  f32 z;\n} Vec3;\ntypedef struct \n{\n  f32 m00;\n  f32 m01;\n  f32 m02;\n  f32 m03;\n  f32 m10;\n  f32 m11;\n  f32 m12;\n  f32 m13;\n  f32 m20;\n  f32 m21;\n  f32 m22;\n  f32 m23;\n  f32 m30;\n  f32 m31;\n  f32 m32;\n  f32 m33;\n} Mat44;\ntypedef struct \n{\n  u8 pad[0x2000];\n  Mat44 *matrix;\n} B_0115A2E8_t;\nextern B_0115A2E8_t B_0115A2E8;\nu32 func_000E5F60(u32 outAddr, const Vec3 *in)\n{\n  Vec3 *out = (Vec3 *) ((u64) outAddr);\n  Mat44 *m = B_0115A2E8.matrix;\n  f32 x = in->x;\n  f32 y = in->y;\n  f32 z = in->z;\n  f32 ox = (z * m->m02) + (((x * m->m00) + (y * m->m01)) + m->m03);\n  f32 oy = (((x * m->m10) + (y * m->m11)) + m->m13) + (z * m->m12);\n  f32 oz = (((x * m->m20) + (y * m->m21)) + m->m23) + (z * m->m22);\n  out->x = ox;\n  out->y = oy;\n  out->z = oz;\n  return outAddr;\n}\n\n"
  },
  "headers": {
   "dd0e1ae3f57d23ad5c45879ae770be07f03821d068416f7d171af3206709b2a6": "/* context.h for SkyClimax: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Parameters block built on the stack by func_0001F28C/func_0001EC14 and consumed by\n * func_0001E380 (0x54 bytes).  Layout derived from func_0001F28C + func_0001E380. */\ntypedef struct {\n    u32 flags;          /* 0x00 */\n    u32 index;          /* 0x04 */\n    f32 v0, v1, v2;     /* 0x08 */\n    f32 v3, v4, v5;     /* 0x14 */\n    f32 v6, v7, v8;     /* 0x20 */\n    u32 s0, s1, s2, s3, s4; /* 0x2c..0x3c, 1.0f bit patterns */\n    u32 p40, p44;       /* 0x40 */\n    u32 p48;            /* 0x48 */\n    u32 p4c;            /* 0x4c */\n    f32 f50;            /* 0x50 */\n} EffectConfig;\n"
