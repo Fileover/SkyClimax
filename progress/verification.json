@@ -1032,6 +1032,88 @@
    "vram": 467100,
    "unit": "ppu",
    "mode": "rom"
+  },
+  "func_000759FC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "ppc64",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "ps3",
+    "rom_sha1": "064c379309150a550d4d544f47c1a43cb0678b8f"
+   },
+   "symbols_sha256": "7a11b498b019869d103d1bd4e4b9a5024d6520d3b338e938bf5c3e578d45bf8d",
+   "recorded_at": 1796978732.2833705,
+   "attempt_id": 4294973022,
+   "source_sha256": "3627e8db0e95c53c77888efc35bad13dd940b5716f590deaf0898d48c0dc1396",
+   "header_sha256": "dd0e1ae3f57d23ad5c45879ae770be07f03821d068416f7d171af3206709b2a6",
+   "context_version": 2,
+   "compiler": {
+    "toolchain": "ps3sdk-420",
+    "flags": [
+     "-O3",
+     "-mtraceback=no",
+     "-falign-functions=4",
+     "-falign-loops=4",
+     "-fexceptions"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ps3sdk-420",
+    "registry_sha256": "45e30c179576442c5ee7b917bdd40483f621c29b1caf88e254023e1a49c3efe9",
+    "install_sha256": null,
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "ps3",
+    "compiler": {
+     "toolchain": "ps3sdk-420",
+     "flags": [
+      "-O3",
+      "-mtraceback=no",
+      "-falign-functions=4",
+      "-falign-loops=4",
+      "-fexceptions"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "064c379309150a550d4d544f47c1a43cb0678b8f",
+     "game_code": "",
+     "region": "Unknown region",
+     "byte_order": "elf"
+    },
+    "effective_command": [
+     "E:\\Developer\\SDK\\PS3SDK_4.75\\host-win32\\ppu\\bin\\ppu-lv2-gcc.exe",
+     "-c",
+     "-O3",
+     "-mtraceback=no",
+     "-falign-functions=4",
+     "-falign-loops=4",
+     "-fexceptions",
+     "-IE:\\Developer\\SDK\\PS3SDK_4.75\\target\\ppu\\include",
+     "-IE:\\Developer\\SDK\\PS3SDK_4.75\\target\\common\\include",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "c1459adecb873be8655ced6da086bd4153fed6af56ec31174c0a7314bf1b4638",
+    "context_sha256": "dd0e1ae3f57d23ad5c45879ae770be07f03821d068416f7d171af3206709b2a6"
+   },
+   "target_sha256": "33c3c0ba069ef510cfa4b1b56232cecfa6fd8093d3929642a02627ce44542fd3",
+   "relocations_sha256": "d38c28a586ac71652ff9ab026e4c00ab5b13bec1ff90b860dc3ff5bc532264cb",
+   "vram": 481788,
+   "unit": "ppu",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -1047,7 +1129,8 @@
   "e0d4b20d488c4c224e6d94f0e665381946e365569f54021f9ec38e6854a7b3f0": "extern u32 D_004CBF88[];\nextern u32 D_004CBFB8[];\nextern void func_002F68B0(void *, u32);\nextern void func_0023C8D0(void *);\ntypedef struct { u32 items[16]; u32 count; } Sub349B;\ntypedef struct { vu32 vtable; u8 pad04[0x1c]; Sub349B sub; } Obj349B;\nvoid func_00349B8C(u32 self_in)\n{\n    Sub349B *sub = (Sub349B *)(self_in + 0x20);\n    Obj349B *self = (Obj349B *)self_in;\n    u32 i;\n    self->vtable = (u32)D_004CBF88;\n    for (i = 0; i < sub->count; i++) {\n        sub->items[i] = 0;\n    }\n    sub->count = 0;\n    self->vtable = (u32)D_004CBFB8;\n    func_0023C8D0(self);\n    func_002F68B0(self, 0x1080);\n}\n",
   "e077908a565728775d6a6ce3e0eb75b57883d766c5119aeb3c7e821c9ffdd4dc": "typedef struct {\n    u8 pad[0x28];\n} Element_0x28;\n\ntypedef struct {\n    s32 count;\n    s32 pad;\n    Element_0x28 elements[8];\n} Container_336;\n\nextern Container_336 B_016E9170;\nextern void func_002AC2D0(Element_0x28 *);\n\nvoid func_002A7C30(s32 index) {\n    u32 off = ((u32)index << 3) + ((u32)index << 5);\n    if (index < B_016E9170.count) {\n        func_002AC2D0((Element_0x28 *)(u64)((u64)&B_016E9170 + 8 + off));\n    }\n}",
   "96678ab33e4a61dcd2cf5c983c42b8cf5a8da57d2ab0baae840c6db17926898d": "typedef struct \n{\n  f32 x;\n  f32 y;\n  f32 z;\n} Vec3;\ntypedef struct \n{\n  f32 m00;\n  f32 m01;\n  f32 m02;\n  f32 m03;\n  f32 m10;\n  f32 m11;\n  f32 m12;\n  f32 m13;\n  f32 m20;\n  f32 m21;\n  f32 m22;\n  f32 m23;\n  f32 m30;\n  f32 m31;\n  f32 m32;\n  f32 m33;\n} Mat44;\ntypedef struct \n{\n  u8 pad[0x2000];\n  Mat44 *matrix;\n} B_0115A2E8_t;\nextern B_0115A2E8_t B_0115A2E8;\nu32 func_000E51E8(u32 outAddr, const Vec3 *in)\n{\n  Vec3 *out = (Vec3 *) ((u64) outAddr);\n  Mat44 *m = B_0115A2E8.matrix;\n  f32 x = in->x;\n  f32 y = in->y;\n  f32 z = in->z;\n  f32 ox = (z * m->m02) + (((x * m->m00) + (y * m->m01)) + m->m03);\n  f32 oy = (((x * m->m10) + (y * m->m11)) + m->m13) + (z * m->m12);\n  f32 oz = (((x * m->m20) + (y * m->m21)) + m->m23) + (z * m->m22);\n  out->x = ox;\n  out->y = oy;\n  out->z = oz;\n  return outAddr;\n}\n\n",
-  "e3cb1ff69f98d0a6692f7a4811ba8b1f291082cd0f70b780659dd92ed91fcf19": "typedef struct {\n    char pad[0x84];\n    u32 arr84[3];\n    char pad90[0x1C];\n    void *unkAC;\n    char padB0[0x30];\n    void *unkE0;\n    char padE4[0x30];\n    void *unk114;\n    char pad118[0x30];\n    void *unk148;\n} S;\n\nextern s32 func_0012929C(u32);\nextern s32 func_000850C4(void *, u8);\nextern void func_0007D530(void *);\n\nvoid func_0007209C(S *s) {\n    int i;\n    for (i = 0; i < 3; i++) {\n        if (s->arr84[i] != 0)\n            func_0012929C(s->arr84[i]);\n    }\n    func_000850C4(s->unkAC, 0);\n    func_000850C4(s->unkE0, 0);\n    func_000850C4(s->unk114, 0);\n    func_0007D530(s->unk148);\n}\n"
+  "e3cb1ff69f98d0a6692f7a4811ba8b1f291082cd0f70b780659dd92ed91fcf19": "typedef struct {\n    char pad[0x84];\n    u32 arr84[3];\n    char pad90[0x1C];\n    void *unkAC;\n    char padB0[0x30];\n    void *unkE0;\n    char padE4[0x30];\n    void *unk114;\n    char pad118[0x30];\n    void *unk148;\n} S;\n\nextern s32 func_0012929C(u32);\nextern s32 func_000850C4(void *, u8);\nextern void func_0007D530(void *);\n\nvoid func_0007209C(S *s) {\n    int i;\n    for (i = 0; i < 3; i++) {\n        if (s->arr84[i] != 0)\n            func_0012929C(s->arr84[i]);\n    }\n    func_000850C4(s->unkAC, 0);\n    func_000850C4(s->unkE0, 0);\n    func_000850C4(s->unk114, 0);\n    func_0007D530(s->unk148);\n}\n",
+  "3627e8db0e95c53c77888efc35bad13dd940b5716f590deaf0898d48c0dc1396": "/* identical to func_0007209C (matched), with its names changed by decompdecomp */\ntypedef struct {\n    char pad[0x84];\n    u32 arr84[3];\n    char pad90[0x1C];\n    void *unkAC;\n    char padB0[0x30];\n    void *unkE0;\n    char padE4[0x30];\n    void *unk114;\n    char pad118[0x30];\n    void *unk148;\n} S;\n\nextern s32 func_0012929C(u32);\nextern s32 func_000850C4(void *, u8);\nextern void func_0007D530(void *);\n\nvoid func_000759FC(S *s) {\n    int i;\n    for (i = 0; i < 3; i++) {\n        if (s->arr84[i] != 0)\n            func_0012929C(s->arr84[i]);\n    }\n    func_000850C4(s->unkAC, 0);\n    func_000850C4(s->unkE0, 0);\n    func_000850C4(s->unk114, 0);\n    func_0007D530(s->unk148);\n}\n"
  },
  "headers": {
   "dd0e1ae3f57d23ad5c45879ae770be07f03821d068416f7d171af3206709b2a6": "/* context.h for SkyClimax: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Parameters block built on the stack by func_0001F28C/func_0001EC14 and consumed by\n * func_0001E380 (0x54 bytes).  Layout derived from func_0001F28C + func_0001E380. */\ntypedef struct {\n    u32 flags;          /* 0x00 */\n    u32 index;          /* 0x04 */\n    f32 v0, v1, v2;     /* 0x08 */\n    f32 v3, v4, v5;     /* 0x14 */\n    f32 v6, v7, v8;     /* 0x20 */\n    u32 s0, s1, s2, s3, s4; /* 0x2c..0x3c, 1.0f bit patterns */\n    u32 p40, p44;       /* 0x40 */\n    u32 p48;            /* 0x48 */\n    u32 p4c;            /* 0x4c */\n    f32 f50;            /* 0x50 */\n} EffectConfig;\n"
