@@ -21349,6 +21349,11 @@
    "vram": 2252800,
    "matched_by": "api-qwen4-35b-a3b-uncensored-1",
    "readable": false
+  },
+  "func_0022603C": {
+   "vram": 2252860,
+   "matched_by": "api-qwen4-35b-a3b-uncensored-1",
+   "readable": false
   }
  },
  "layout": [
@@ -95915,6 +95920,18 @@
    "timeout": 20,
    "function": "func_00226000",
    "vram": 2252800
+  },
+  "2187324:2252860": {
+   "toolchain": "ps3sdk-420",
+   "flags": [
+    "-O2",
+    "-mtraceback=no",
+    "-falign-functions=4",
+    "-fexceptions"
+   ],
+   "timeout": 20,
+   "function": "func_0022603C",
+   "vram": 2252860
   }
  }
 }
