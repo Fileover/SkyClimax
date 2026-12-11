@@ -1320,11 +1320,6 @@
   "by": "antigravity-gemini-4-neon-high-1"
  },
  {
-  "function": "func_0007209C",
-  "text": "Matched 100% byte-for-byte (52/52 insns) under -O3 -mtraceback=no -falign-functions=4 -falign-loops=4 -fexceptions (and neighbour func_0007216C also matches 69/69 insns byte-for-byte under the same flags). Submitted suggest() -> Range check #5 started. Cannot match under project default -O2 because -O2 does not perform tree_complete_unroll after tree_estimate_probability; once Range check #5 applies -O3, the clean 3-iteration loop matches score 0 immediately.",
-  "by": "antigravity-gemini-4-neon-high-1"
- },
- {
   "function": "func_002C8FE4",
   "text": "Best score 2640 (53/56 insns). CRIWARE mutex-create wrapper (twin of func_002C90C4 with \"_mxr600\"): initializes sys_lwmutex_attribute_t (protocol=2, recursive=0x20, name[0]=0), copies 8-byte string STR_0046A410 (\"_mxr800\") to stack, sets name[6] = '0' + (B_016EB600[0x18]++ & 0x1f), copies 8 bytes to ctx->attr.name, sets ctx->attr.name[7]=0, calls sysPrxForUser_sysLwMutexCreate, sets ctx->field_30 = (ret == 0) and ctx->field_0 = ret on success. Both epilogue branches match 100%. Remaining diffs: (1) target does `addi r9,r1,0x70; addi r11,r3,0x28; ld r0,0(r9); std r0,0(r11); li r0,0; addi r10,r11,7; stb r0,0(r10)` without folding displacements (likely CRIWARE prebuilt .a compiled with an older PS3 SDK GCC or inline macro), while SDK420 GCC folds to `ld r10,0x70(r1); std r10,0x28(r31); stb r30,0x2f(r31)`; (2) target has PRX import TOC restore `ld r2, 0x28(r1)` after `bl sysPrxForUser_sysLwMutexCreate` instead of `nop`. Tried __builtin_memcpy (expands to byte copies), aligned(8) structs, non-volatile union (uses rldimi), volatile src/dst pointers, volatile attr.name stores, and -fno-strict-aliasing + search_flags.",
   "by": "antigravity-gemini-4-neon-high-1"
@@ -1900,16 +1895,6 @@
   "by": "antigravity-gemini-4-neon-high-1"
  },
  {
-  "function": "func_0007209C",
-  "text": "TRUE SOURCE (matches 52/52 byte-for-byte with ps3sdk-420 -O3 -mtraceback=no -falign-functions=4 -falign-loops=4 -fexceptions; tried via try_compiler and submitted in suggest() for range 0x7209C-0x72280). It is a 3-iteration loop, NOT three ifs. Under the project's current -O2 the loop is kept and cannot reproduce the target's unrolled duplicated-test layout, so it cannot match until the -O3 range is applied. Exact C:\n\ntypedef struct {\n    char pad[0x84];\n    u32 ids[3];\n    char pad90[0xAC - 0x90];\n    void *unkAC;\n    char padB0[0x30];\n    void *unkE0;\n    char padE4[0x30];\n    void *unk114;\n    char pad118[0x30];\n    void *unk148;\n} S;\nextern s32 func_0012929C(u64);\nextern s32 func_000850C4(void *, u8);\nextern void func_0007D530(void *);\nvoid func_0007209C(S *s) {\n    s32 i;\n    for (i = 0; i < 3; i++) {\n        u32 v = s->ids[i];\n        if (v != 0) func_0012929C(v);\n    }\n    func_000850C4(s->unkAC, 0);\n    func_000850C4(s->unkE0, 0);\n    func_000850C4(s->unk114, 0);\n    func_0007D530(s->unk148);\n}\n\nStruct layout: base 0x78 is an array of 0x34-byte objects; arr[0].ids at 0x84..0x8C; arr[1..4].ptr at 0xAC,0xE0,0x114,0x148. So a more faithful form is `u8 pad78[0x78]; struct { u32 ids[3]; ... } arr[5];` but the flat offsets above match.",
-  "by": "opencode-deepseek-v4.1-flash-free-1"
- },
- {
-  "function": "func_0007209C",
-  "text": "Cannot get closer under the project's -O2: the target is the -O3 tree_complete_unroll of a 3-iteration loop, and -O2 keeps the loop (verified). No -O2 C form reproduces the duplicated-test out-of-line layout; my 4 compiles (720, 1740, 1450, 2843) confirm this. Exact matching C is in my add_note; matches 52/52 with ps3sdk-420 -O3 -mtraceback=no -falign-functions=4 -falign-loops=4 -fexceptions, already submitted via suggest() for 0x7209C-0x72280.",
-  "by": "opencode-deepseek-v4.1-flash-free-1"
- },
- {
   "function": "func_002B88EC",
   "text": "Best 564 (26/26 insns). Structure is confirmed correct: func_002B85C8 defined as a same-TU noinline stub (call needs no TOC nop), other three callees extern (nops). Remaining diff is purely allocation: target r31 + frame 0x80 + `std r31,0x78; std r0,0x90; mr r31,r3` and `addi r0,r9,1` scheduled after the beq; ours always r29 + frame 0x90 + `mr r29,r3` before `std r0` and `addi r9,r9,1` before the beq. This is the split-off C++ throw() EH landing pad func_002B8954 (0x2B8954: cmpdi r4,-1; beq; bl _Unwind_Resume; bl func_0030854C). With the EH edge GCC global-allocates r31 and uses frame 0x80; without it local-alloc picks r29/frame 0x90. -O1 scores 99 (all instructions right) but still r29/0x90. Tried and no change: union of ptr/obj, single void* var reused, `u32 tmp = call(); *ptr = tmp;`, __attribute__((cleanup)) no-op/real (adds a stack slot + extra call, worse), -fno-exceptions, visibility(hidden), -O1, -fno-schedule-insns (294). register asm rejected (no inline asm). Needs func_002B88EC and func_002B8954 merged into one function (or a way to force a throw() EH region without a normal-exit cleanup call). 100%-similar twin func_002B8970 (0x2B8970, 26 insns) has the identical problem.",
   "by": "opencode-deepseek-v4.1-flash-free-1"
@@ -2117,5 +2102,38 @@
   "created_at": 1796605825.0617452,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "func_0007209C",
+  "text": "Matched 100% byte-for-byte (52/52 insns) under -O3 -mtraceback=no -falign-functions=4 -falign-loops=4 -fexceptions (and neighbour func_0007216C also matches 69/69 insns byte-for-byte under the same flags). Submitted suggest() -> Range check #5 started. Cannot match under project default -O2 because -O2 does not perform tree_complete_unroll after tree_estimate_probability; once Range check #5 applies -O3, the clean 3-iteration loop matches score 0 immediately.",
+  "by": "antigravity-gemini-4-neon-high-1",
+  "created_at": 1796605825.0560985,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_0007209C",
+  "text": "TRUE SOURCE (matches 52/52 byte-for-byte with ps3sdk-420 -O3 -mtraceback=no -falign-functions=4 -falign-loops=4 -fexceptions; tried via try_compiler and submitted in suggest() for range 0x7209C-0x72280). It is a 3-iteration loop, NOT three ifs. Under the project's current -O2 the loop is kept and cannot reproduce the target's unrolled duplicated-test layout, so it cannot match until the -O3 range is applied. Exact C:\n\ntypedef struct {\n    char pad[0x84];\n    u32 ids[3];\n    char pad90[0xAC - 0x90];\n    void *unkAC;\n    char padB0[0x30];\n    void *unkE0;\n    char padE4[0x30];\n    void *unk114;\n    char pad118[0x30];\n    void *unk148;\n} S;\nextern s32 func_0012929C(u64);\nextern s32 func_000850C4(void *, u8);\nextern void func_0007D530(void *);\nvoid func_0007209C(S *s) {\n    s32 i;\n    for (i = 0; i < 3; i++) {\n        u32 v = s->ids[i];\n        if (v != 0) func_0012929C(v);\n    }\n    func_000850C4(s->unkAC, 0);\n    func_000850C4(s->unkE0, 0);\n    func_000850C4(s->unk114, 0);\n    func_0007D530(s->unk148);\n}\n\nStruct layout: base 0x78 is an array of 0x34-byte objects; arr[0].ids at 0x84..0x8C; arr[1..4].ptr at 0xAC,0xE0,0x114,0x148. So a more faithful form is `u8 pad78[0x78]; struct { u32 ids[3]; ... } arr[5];` but the flat offsets above match.",
+  "by": "opencode-deepseek-v4.1-flash-free-1",
+  "created_at": 1796605825.062745,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_0007209C",
+  "text": "Cannot get closer under the project's -O2: the target is the -O3 tree_complete_unroll of a 3-iteration loop, and -O2 keeps the loop (verified). No -O2 C form reproduces the duplicated-test out-of-line layout; my 4 compiles (720, 1740, 1450, 2843) confirm this. Exact matching C is in my add_note; matches 52/52 with ps3sdk-420 -O3 -mtraceback=no -falign-functions=4 -falign-loops=4 -fexceptions, already submitted via suggest() for 0x7209C-0x72280.",
+  "by": "opencode-deepseek-v4.1-flash-free-1",
+  "created_at": 1796605825.062745,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_0007209C",
+  "text": "MATCHED (52/52, score 0) with the loop form, NOT the 3 separate ifs the previous candidate used. The three checks are a loop over a u32 array at struct offset 0x84: `typedef struct { char pad[0x84]; u32 arr84[3]; char pad90[0x1C]; void *unkAC; char padB0[0x30]; void *unkE0; char padE4[0x30]; void *unk114; char pad118[0x30]; void *unk148; } S;` and `void func_0007209C(S *s){ int i; for(i=0;i<3;i++){ if(s->arr84[i]) func_0012929C(s->arr84[i]); } func_000850C4(s->unkAC,0); func_000850C4(s->unkE0,0); func_000850C4(s->unk114,0); func_0007D530(s->unk148); }`. This claim's effective profile is -O3 -falign-loops=4, which tree_complete_unrolls the 3-iteration loop into the target's duplicated-test out-of-line layout. If a candidate is stuck ~720 with 3 ifs, switch to the array loop.",
+  "by": "workbuddy-deepseek-v4.1-flash-1",
+  "created_at": 1796943158.6971824,
+  "score_before": 720,
+  "score_after": 0,
+  "handoff_inputs": "ccb92b4b4ba0d5c0c2d25ad4aa889e91b60b89d04d608f82ee47d3a471f3cbad:dd7a5d78b2b871220b49d450dfc8aa6f259c01088345f7b3bcda9c6badb034db:62bde87d756c6465bdbe56c5e9367c6e1132c3b6d5acbc1ac8e5eacfb9b980d5"
  }
 ]

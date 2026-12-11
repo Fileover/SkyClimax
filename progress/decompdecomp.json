@@ -2662,8 +2662,8 @@
   },
   "func_0007209C": {
    "vram": 467100,
-   "best_score": 720,
-   "best_by": "antigravity-gemini-4-neon-high-1"
+   "matched_by": "workbuddy-deepseek-v4.1-flash-1",
+   "readable": false
   },
   "func_00072280": {
    "vram": 467584,
@@ -95522,6 +95522,19 @@
    "timeout": 20,
    "function": "func_000E51E8",
    "vram": 938472
+  },
+  "401564:467100": {
+   "toolchain": "ps3sdk-420",
+   "flags": [
+    "-O3",
+    "-mtraceback=no",
+    "-falign-functions=4",
+    "-falign-loops=4",
+    "-fexceptions"
+   ],
+   "timeout": 20,
+   "function": "func_0007209C",
+   "vram": 467100
   }
  }
 }
