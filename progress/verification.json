@@ -1910,6 +1910,85 @@
    "vram": 989072,
    "unit": "ppu",
    "mode": "rom"
+  },
+  "func_00280358": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "ppc64",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "ps3",
+    "rom_sha1": "064c379309150a550d4d544f47c1a43cb0678b8f"
+   },
+   "symbols_sha256": "6b4d7ab9361b24c3a190705a805ebae7acda94f0a6932a89c8992d99838e278d",
+   "recorded_at": 1797004781.4163072,
+   "attempt_id": 4294973547,
+   "source_sha256": "486b8bafb6249b6d335660240cc142b2827fd606fb7d38a4a2d2eda7fb12360e",
+   "header_sha256": "d6293f99d15df13653025147e990f66cc8a2fae3bcea901c0a9553701b5774c3",
+   "context_version": 3,
+   "compiler": {
+    "toolchain": "ps3sdk-420",
+    "flags": [
+     "-O2",
+     "-mtraceback=no",
+     "-falign-functions=4",
+     "-fexceptions"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ps3sdk-420",
+    "registry_sha256": "45e30c179576442c5ee7b917bdd40483f621c29b1caf88e254023e1a49c3efe9",
+    "install_sha256": null,
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "ps3",
+    "compiler": {
+     "toolchain": "ps3sdk-420",
+     "flags": [
+      "-O2",
+      "-mtraceback=no",
+      "-falign-functions=4",
+      "-fexceptions"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "064c379309150a550d4d544f47c1a43cb0678b8f",
+     "game_code": "",
+     "region": "Unknown region",
+     "byte_order": "elf"
+    },
+    "effective_command": [
+     "E:\\Developer\\SDK\\PS3SDK_4.75\\host-win32\\ppu\\bin\\ppu-lv2-gcc.exe",
+     "-c",
+     "-O2",
+     "-mtraceback=no",
+     "-falign-functions=4",
+     "-fexceptions",
+     "-IE:\\Developer\\SDK\\PS3SDK_4.75\\target\\ppu\\include",
+     "-IE:\\Developer\\SDK\\PS3SDK_4.75\\target\\common\\include",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "c1459adecb873be8655ced6da086bd4153fed6af56ec31174c0a7314bf1b4638",
+    "context_sha256": "d6293f99d15df13653025147e990f66cc8a2fae3bcea901c0a9553701b5774c3"
+   },
+   "target_sha256": "95eae02de8a646b92470e1ec3ab5b19bebe4a37450c4cf9bc83a5d2b112da36f",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2622296,
+   "unit": "ppu",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -1935,7 +2014,8 @@
   "7780d2fd72744441934ca813784bc4061281bdef86bbf7cfa7d272a6ff55e1d0": "extern u8 B_014C7EF8[];\n\nvoid func_00196E74(void) { B_014C7EF8[0] = 1; }",
   "88107766a72332b57fd11d754e8ffc8578433b0dc272801d758542526f2ce027": "extern u8 B_015234C8[];\n\nvoid func_001B84FC(u8 v) { B_015234C8[1] = v; }",
   "215a08cc5d48295bf50c1931bf9b86207fab25d7f45b0aceccbcd5cbab15d427": "extern void *volatile B_014C81B8;\n\nu8 func_00199C64(void) {\n    return ((u8 *)B_014C81B8)[0x2e7];\n}\n\nvoid func_00199CF8(u8 v) {\n    ((u8 *)B_014C81B8)[0x278] = v;\n}",
-  "ec197611a29e3efa4e3f169a9da847c2ea961b4a081aeeb9046cfba33a0ebbdd": "typedef struct S {\n    u8 pad[0x142];\n    u8 flag;\n} S;\n\nu8 func_000F1790(S *self) {\n    return self->flag;\n}"
+  "ec197611a29e3efa4e3f169a9da847c2ea961b4a081aeeb9046cfba33a0ebbdd": "typedef struct S {\n    u8 pad[0x142];\n    u8 flag;\n} S;\n\nu8 func_000F1790(S *self) {\n    return self->flag;\n}",
+  "486b8bafb6249b6d335660240cc142b2827fd606fb7d38a4a2d2eda7fb12360e": "typedef struct {\n    u8 pad[0x420];\n    u64 f_420;\n    u8 pad2[0x10];\n    u64 f_438;\n} S;\n\nu64 func_00280358(S *s) { return s->f_438; }\nu64 func_002803B8(S *s) { return s->f_420; }"
  },
  "headers": {
   "dd0e1ae3f57d23ad5c45879ae770be07f03821d068416f7d171af3206709b2a6": "/* context.h for SkyClimax: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Parameters block built on the stack by func_0001F28C/func_0001EC14 and consumed by\n * func_0001E380 (0x54 bytes).  Layout derived from func_0001F28C + func_0001E380. */\ntypedef struct {\n    u32 flags;          /* 0x00 */\n    u32 index;          /* 0x04 */\n    f32 v0, v1, v2;     /* 0x08 */\n    f32 v3, v4, v5;     /* 0x14 */\n    f32 v6, v7, v8;     /* 0x20 */\n    u32 s0, s1, s2, s3, s4; /* 0x2c..0x3c, 1.0f bit patterns */\n    u32 p40, p44;       /* 0x40 */\n    u32 p48;            /* 0x48 */\n    u32 p4c;            /* 0x4c */\n    f32 f50;            /* 0x50 */\n} EffectConfig;\n",
