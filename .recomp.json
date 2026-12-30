@@ -1,0 +1,33 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "After Burner Climax",
+  "wikidata": "Q2599249",
+  "system": "PS3",
+  "type": "decomp",
+  "project": "SkyClimax",
+  "status": "in-progress",
+  "toolchain": "decompdecomp",
+  "approach": "Byte-for-byte matching C decompilation via decompdecomp, compiled with Sony PPU GCC (ps3sdk-420)",
+  "original": [
+    {
+      "region": "USA",
+      "revision": "01.00",
+      "serial": "NPUB30151",
+      "sha1": "064c379309150a550d4d544f47c1a43cb0678b8f",
+      "crc32": "d4636cdd",
+      "size": 5653432
+    },
+    {
+      "region": "Europe",
+      "revision": "01.00",
+      "serial": "NPEB00175",
+      "sha1": "064c379309150a550d4d544f47c1a43cb0678b8f",
+      "crc32": "d4636cdd",
+      "size": 5653432
+    }
+  ],
+  "maintainers": [
+    { "name": "Fileover", "link": "https://github.com/Fileover" }
+  ],
+  "notes": "SHA-1, CRC32 and size identify the decrypted EBOOT.elf (saved as game.elf by decompdecomp), which is byte-identical in the USA (NPUB30151) and Europe (NPEB00175) PSN releases (APP_VER 01.00). The encrypted EBOOT.BIN differs between regions and must be decrypted to EBOOT.elf first. No playable build or launcher yet."
+}
