@@ -1,2 +1,2 @@
-extern s32 D_004CAF80[];
-void func_00354308(u32 *s) { s[0] = (u32)D_004CAF80; }
+extern s32 vtable_std_locale_facet[];
+void func_00354308(u32 *s) { s[0] = (u32)vtable_std_locale_facet; }

@@ -1,6 +1,6 @@
 extern u32 D_004CD538[];
 extern u32 D_004CD4F0[];
-extern u32 D_004CAF80[];
+extern u32 vtable_std_locale_facet[];
 extern void func_000F4444(void *) __attribute__((nothrow));
 
 typedef struct {
@@ -28,7 +28,7 @@ typedef struct {
 } MpunctByname355068;
 
 static inline void dtor_facet(Facet355068 **p) {
-    (*p)->vptr = (u32)D_004CAF80;
+    (*p)->vptr = (u32)vtable_std_locale_facet;
 }
 
 static inline void dtor_mpunct(Mpunct355068 **p) {

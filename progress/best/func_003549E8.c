@@ -1,6 +1,6 @@
 extern char D_004CD538[];
 extern char D_004CD4F0[];
-extern char D_004CAF80[];
+extern char vtable_std_locale_facet[];
 extern char D_004CD2B0[];
 
 extern void func_000F4444(void *);
@@ -37,7 +37,7 @@ void func_003549E8(u32 self_addr) {
     if (mid->p14) func_000F4444(mid->p14);
     if (mid->p18) func_000F4444(mid->p18);
     ((FacetUnion35 *)(u64)self_addr)->vptr = NULL;
-    ((FacetUnion35 *)(u64)self_addr)->base.vptr = D_004CAF80;
+    ((FacetUnion35 *)(u64)self_addr)->base.vptr = vtable_std_locale_facet;
     func_000F3ED0((u64)self_addr);
 }
 
@@ -55,13 +55,13 @@ void func_00351B30(u32 self_addr) {
     self->vptr = D_004CD2B0;
     if (self->f14 == 0) {
         ((FacetUnion35 *)self)->vptr = NULL;
-        ((FacetUnion35 *)self)->base.vptr = D_004CAF80;
+        ((FacetUnion35 *)self)->base.vptr = vtable_std_locale_facet;
         func_000F3ED0((u64)self_addr);
         return;
     }
     func_000EA380(self->f08);
     ((FacetUnion35 *)self)->vptr = NULL;
-    ((FacetUnion35 *)self)->base.vptr = D_004CAF80;
+    ((FacetUnion35 *)self)->base.vptr = vtable_std_locale_facet;
     func_000F3ED0((u64)self_addr);
 }
 
@@ -69,10 +69,10 @@ void func_00351A74(CtypeFacet35 *self) {
     self->vptr = D_004CD2B0;
     if (self->f14 == 0) {
         ((FacetUnion35 *)self)->vptr = NULL;
-        ((FacetUnion35 *)self)->base.vptr = D_004CAF80;
+        ((FacetUnion35 *)self)->base.vptr = vtable_std_locale_facet;
         return;
     }
     func_000EA380(self->f08);
     ((FacetUnion35 *)self)->vptr = NULL;
-    ((FacetUnion35 *)self)->base.vptr = D_004CAF80;
+    ((FacetUnion35 *)self)->base.vptr = vtable_std_locale_facet;
 }

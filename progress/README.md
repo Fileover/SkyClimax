@@ -7,13 +7,13 @@ judge accepted them as matches.
 ## Project details
 
 <!-- decompdecomp:details:start -->
-- **Game:** SkyClimax
+- **Game:** After Burner Climax
 - **Platform:** ps3
 - **Compiler:** ps3sdk-420
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 3762 matching function(s), 459 best attempt(s)
-- **Completion:** 3,762 / 11,519 functions (32.7%). 339 set aside, excluded from completion.
+- **Progress:** 3835 matching function(s), 419 best attempt(s)
+- **Completion:** 3,835 / 11,519 functions (33.3%). 339 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder
@@ -47,8 +47,10 @@ functions. Keep git conflict markers out of these files; unresolved conflicts pa
 <!-- decompdecomp:visuals:start -->
 ## Progress map
 
-![Decompilation completion and function map](decompdecomp-progress.svg)
+![Decompilation completion treemap](decompdecomp-progress.svg)
+
+![Decompilation completion and function map](decompdecomp-function-map.svg)
 
 Green: matched. Gold: attempted. Grey: open. Red: set aside. Functions follow address, then source unit and name order.
-The image and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.
+The images and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.
 <!-- decompdecomp:visuals:end -->

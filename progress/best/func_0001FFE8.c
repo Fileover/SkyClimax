@@ -7,8 +7,8 @@ void func_0001FFE8(struct Data20 *p) {
  u32 z0=z>>24, z1=(z<<16)&0x00ff0000u, z2=(z<<8)&0x0000ff00u, z3=z<<24;
  u32 xx=x0|x1|x2|x3, yy=y0|y1|y2|y3, zz=z0|z1|z2|z3;
  p->a=(u16)((a>>8)|(a<<8));
- p->z=zz;
- p->b=(u16)((b>>8)|(b<<8));
  p->x=xx;
  p->y=yy;
+ p->z=zz;
+ p->b=(u16)((b>>8)|(b<<8));
 }

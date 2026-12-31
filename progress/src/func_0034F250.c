@@ -1,5 +1,5 @@
 extern void *D_004CD580;
-extern void *D_004CAF80;
+extern void *vtable_std_locale_facet;
 extern void func_000F4444(u32) __attribute__((nothrow));
 
 typedef struct {
@@ -14,7 +14,7 @@ typedef struct {
 } Obj354974;
 
 static inline void facet_dtor_354974(Facet354974 **p) {
-    (*p)->vtable = (u32)&D_004CAF80;
+    (*p)->vtable = (u32)&vtable_std_locale_facet;
 }
 
 void func_00354974(Obj354974 *self) {

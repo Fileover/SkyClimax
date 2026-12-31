@@ -35,8 +35,8 @@ void *func_00066DD8(void) {
         }
     }
     base += i * 0x2018;
-    *(unsigned int *)(base + 4) = 0;
     base[8] = 1;
+    *(unsigned int *)(base + 4) = 0;
     return base;
 }
 

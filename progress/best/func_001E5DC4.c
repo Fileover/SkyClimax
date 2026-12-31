@@ -1,4 +1,4 @@
-extern u8 B_0153F850[];
+extern u8 gGameStateBlock[];
 
 typedef struct {
     s32 flags;
@@ -10,7 +10,7 @@ s32 func_001E5880(s32 id) {
     u32 i = id - 1;
     if (i <= 30) {
         u32 off = i * 12 + 0x178240;
-        u32 addr = off + (u32)B_0153F850;
+        u32 addr = off + (u32)gGameStateBlock;
         return (*(u32 *)addr) >> 31;
     }
     return 0;
@@ -20,7 +20,7 @@ void func_001E5D40(s32 count, const u32 *ids) {
     if (count <= 0 || ids == NULL) {
         return;
     }
-    u32 base = (u32)B_0153F850;
+    u32 base = (u32)gGameStateBlock;
     const u32 *p = &ids[count - 1];
     do {
         u32 id = *p--;
@@ -38,7 +38,7 @@ void func_001E5DC4(s32 count, u32 *out) {
     if (count <= 0 || out == NULL) {
         return;
     }
-    u32 e_addr = (u32)B_0153F850 + 0x178240;
+    u32 e_addr = (u32)gGameStateBlock + 0x178240;
     s32 found = 0;
     s32 i = 0;
     goto check;
@@ -68,7 +68,7 @@ void func_001E5F14(s32 count, const u32 *ids) {
     if (count <= 0 || ids == NULL) {
         return;
     }
-    u32 base = (u32)B_0153F850;
+    u32 base = (u32)gGameStateBlock;
     const u32 *p = &ids[count - 1];
     do {
         u32 id = *p--;

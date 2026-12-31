@@ -1,16 +1,16 @@
 /* identical to func_0009AFC8 (matched), with its names changed by decompdecomp */
-extern char B_0141A1D8[];
+extern char gSceneBounds[];
 extern void func_001496C4(void *p);
 extern void func_0014B514(void *p);
 
 void func_00124060(int a, u32 b) {
     if (a == 1) {
         if (b == 0xffff) {
-            func_001496C4((void *)((u64)B_0141A1D8 + 4));
+            func_001496C4((void *)((u64)gSceneBounds + 4));
         }
     } else if (a == 0) {
         if (b == 0xffff) {
-            func_0014B514((void *)((u64)B_0141A1D8 + 4));
+            func_0014B514((void *)((u64)gSceneBounds + 4));
             return;
         }
     }

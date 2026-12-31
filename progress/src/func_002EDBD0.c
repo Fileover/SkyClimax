@@ -5,7 +5,7 @@ typedef struct {
     void (*memcpy_fn)(void *dst, void *src, u32 len);
 } ManagerHolder;
 
-extern ManagerHolder D_00559610;
+extern ManagerHolder gFiosAllocator;
 
 typedef struct {
     u8 pad_00[0xdc];
@@ -32,7 +32,7 @@ u32 func_002EDBD0(RamCache *self, Arg4 unused, u32 blk, void *src, CacheReq *req
     u32 off = blk * self->field_dc;
     u8 *dst = self->field_110 + off;
     if (__builtin_expect(len > 0xfff, 1)) {
-        D_00559610.memcpy_fn(dst, src, len);
+        gFiosAllocator.memcpy_fn(dst, src, len);
     } else {
         func_002A18D4(dst, src, len);
     }

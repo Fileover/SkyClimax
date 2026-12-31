@@ -1,16 +1,16 @@
-extern u8 B_014976B8[];
+extern u8 gPlayerSingleton[];
 
 static inline u8 *get_entry(s32 idx) {
     u32 i = ((u32)(idx | (idx - 1)) >> 31) ^ 1;
     u8 *e;
     if (idx == -1) {
-        u64 base = (u32)B_014976B8;
+        u64 base = (u32)gPlayerSingleton;
         e = *(u8 **)base;
         if (e == NULL) {
             e = (u8 *)(u32)(base + 4);
         }
     } else {
-        u64 base = (u32)B_014976B8;
+        u64 base = (u32)gPlayerSingleton;
         u32 arr = (u32)(base + 4);
         e = (u8 *)(arr + i * 0x179c);
     }

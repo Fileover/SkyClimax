@@ -43,7 +43,7 @@ u64 func_0033730C(Pair24 *dst, const Pair24 *src) {
 }
 
 extern void *D_004CB258;
-extern void *D_004CAF80;
+extern void *vtable_std_locale_facet;
 void func_000F4444(u32);
 void func_000F3ED0(u32);
 
@@ -62,6 +62,6 @@ void func_00336D54(Obj336D54 *self) {
     switch (self->p8) { case 0: break; default: func_000F4444(self->p8); break; }
     switch (self->p10) { case 0: break; default: func_000F4444(self->p10); break; }
     switch (self->p14) { case 0: break; default: func_000F4444(self->p14); break; }
-    self->vtable = (u32)&D_004CAF80;
+    self->vtable = (u32)&vtable_std_locale_facet;
     func_000F3ED0((u32)self);
 }

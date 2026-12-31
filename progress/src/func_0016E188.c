@@ -32,18 +32,18 @@ typedef struct {
     Item *items;
 } Manager;
 
-extern Manager B_014C1BF4;
+extern Manager g_item_manager;
 
 static inline Item *get_item(s32 idx) {
-    if (idx >= 0 && idx < B_014C1BF4.item_count) {
-        return &B_014C1BF4.items[idx];
+    if (idx >= 0 && idx < g_item_manager.item_count) {
+        return &g_item_manager.items[idx];
     }
     return NULL;
 }
 
 static inline SubItem *get_sub(s32 idx) {
-    if (idx >= 0 && idx < B_014C1BF4.sub_count) {
-        return &B_014C1BF4.sub_items[idx];
+    if (idx >= 0 && idx < g_item_manager.sub_count) {
+        return &g_item_manager.sub_items[idx];
     }
     return NULL;
 }

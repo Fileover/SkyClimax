@@ -7,10 +7,10 @@ struct __attribute__((may_alias)) CellGcmContextData {
 };
 
 typedef CellGcmContextData * __attribute__((may_alias)) CtxPtr;
-extern CtxPtr B_016EB63C;
+extern CtxPtr g_gcm_context;
 
 void func_001D6E74(u32 arg) {
-    CellGcmContextData *ctx = B_016EB63C;
+    CellGcmContextData *ctx = g_gcm_context;
     if (ctx->current + 2 > ctx->end) {
         if (ctx->callback(ctx, 2) != 0) {
             return;

@@ -1,5 +1,5 @@
 extern void *D_004CD580;
-extern void *D_004CAF80;
+extern void *vtable_std_locale_facet;
 void func_000F4444(u32);
 
 typedef struct {
@@ -26,5 +26,5 @@ void func_00354974(Obj354974 *self) {
         func_000F4444(self->field_c);
         break;
     }
-    *(ptr_ma *)base = &D_004CAF80;
+    *(ptr_ma *)base = &vtable_std_locale_facet;
 }

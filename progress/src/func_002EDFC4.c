@@ -17,7 +17,7 @@ typedef struct __attribute__((may_alias)) {
     void (*memcpy_fn)(void *dst, void *src, u32 len);
 } ManagerHolder;
 
-extern ManagerHolder D_00559610;
+extern ManagerHolder gFiosAllocator;
 
 typedef struct __attribute__((may_alias)) {
     void *vtable;
@@ -51,7 +51,7 @@ u32 func_002EDBD0(RamCache *self, Arg4 unused, u32 blk, void *src, CacheReq *req
     u32 off = blk * self->field_dc;
     u8 *dst = self->field_110 + off;
     if (__builtin_expect(len > 0xfff, 1)) {
-        D_00559610.memcpy_fn(dst, src, len);
+        gFiosAllocator.memcpy_fn(dst, src, len);
     } else {
         func_002A18D4(dst, src, len);
     }
@@ -67,7 +67,7 @@ void func_002EDFC4(RamCache *obj, void *a1, u32 a2, u32 a3) {
     func_002EDE1C(obj, a1, a2, a3);
     obj->vtable = &D_004CD9D8;
     u32 size = obj->field_e0 * obj->field_dc;
-    Manager *mgr = D_00559610.mgr;
+    Manager *mgr = gFiosAllocator.mgr;
     void *handle = mgr->vtable->alloc(mgr, (u64)size, 0x100c010c, 0, 0);
     obj->field_110 = (u8 *)handle;
     if (__builtin_expect(handle == NULL, 0)) {

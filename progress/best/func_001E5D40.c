@@ -1,4 +1,4 @@
-extern u8 B_0153F850[];
+extern u8 gGameStateBlock[];
 
 typedef struct {
     s32 flags;
@@ -12,7 +12,7 @@ void func_001E5D40(s32 count, const u32 *ids) {
     }
     for (s32 i = count - 1; i >= 0; i--) {
         u32 id = ids[i];
-        PoolEntry *e = (PoolEntry *)(B_0153F850 + (id * 12 + 0x178234));
+        PoolEntry *e = (PoolEntry *)(gGameStateBlock + (id * 12 + 0x178234));
         if (e->flags < 0) {
             e->flags = 0;
             e->b = 0;
@@ -27,7 +27,7 @@ void func_001E5F14(s32 count, const u32 *ids) {
     }
     for (s32 i = count - 1; i >= 0; i--) {
         u32 id = ids[i];
-        PoolEntry *e = (PoolEntry *)(B_0153F850 + (id * 12 + 0x178234));
+        PoolEntry *e = (PoolEntry *)(gGameStateBlock + (id * 12 + 0x178234));
         if (e->flags < 0) {
             e->flags = 0;
             e->b = 0;

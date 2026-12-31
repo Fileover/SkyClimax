@@ -1,5 +1,5 @@
 extern char D_00469CF0[];
-extern void *D_004CAF80[];
+extern void *vtable_std_locale_facet[];
 extern void *D_004CD468[];
 
 extern void *func_000F4140(u32);
@@ -28,7 +28,7 @@ u32 func_003572B0(Facet3572 **pp) {
         Facet3572 *p = (Facet3572 *)func_000F4140(0x10);
         if (p != NULL) {
             Locinfo loc;
-            p->base.vtable = D_004CAF80;
+            p->base.vtable = vtable_std_locale_facet;
             p->base.refs = 0;
             p->vtable = D_004CD468;
             func_002B89F4(&loc, D_00469CF0);

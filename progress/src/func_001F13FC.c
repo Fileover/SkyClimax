@@ -1,9 +1,9 @@
 typedef struct { u8 pad[0x18E3F0]; u32 f0; u32 f1; } Big;
-extern Big B_0153F850;
+extern Big gGameStateBlock;
 
 void func_001F13FC(u32 a, u32 b) {
-    if (a) B_0153F850.f0 = a;
-    if (b) B_0153F850.f1 = b;
+    if (a) gGameStateBlock.f0 = a;
+    if (b) gGameStateBlock.f1 = b;
 }
 
 typedef struct { u8 pad[0x14c]; u32 f14c; } S14c;

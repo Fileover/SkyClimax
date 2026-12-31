@@ -8,8 +8,8 @@ s32 func_00018114(u32 index) {
     s32 n=--r->count;
     if (n<=0) {
         func_0014B1B8(&r->f10,1);
-        r->f4=0;
         r->f0=0;
+        r->f4=0;
     }
     return D_003C3EF8[index];
 }

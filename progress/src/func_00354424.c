@@ -1,5 +1,5 @@
 /* identical to func_00336600 (matched), with its names changed by decompdecomp */
-extern void *D_004CAF80;
+extern void *vtable_std_locale_facet;
 extern void *D_004CD390;
 void func_000F4444(u32);
 
@@ -32,5 +32,5 @@ void func_00354424(Obj336600 *this) {
         func_000F4444(this->p14);
         break;
     }
-    this->vtable = (u32)&D_004CAF80;
+    this->vtable = (u32)&vtable_std_locale_facet;
 }

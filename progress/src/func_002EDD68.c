@@ -18,7 +18,7 @@ typedef struct {
     void (*memcpy_fn)(void *dst, void *src, u32 len);
 } ManagerHolder;
 
-extern ManagerHolder D_00559610;
+extern ManagerHolder gFiosAllocator;
 
 typedef struct {
     void *vtable;
@@ -53,7 +53,7 @@ void func_002EDD68(RamCache *obj) {
     void *val = obj->field_e4;
     obj->vtable = &D_004CDA30;
     if (__builtin_expect(val != NULL, 1)) {
-        Manager *mgr = D_00559610.mgr;
+        Manager *mgr = gFiosAllocator.mgr;
         mgr->vtable->free(mgr, val, 0x100b0103, 0, 0);
     }
     func_002EADC8(&obj->sub2);
@@ -66,7 +66,7 @@ u32 func_002EDBD0(RamCache *self, volatile u32 unused, u32 blk, void *src, Cache
     u32 off = blk * self->field_dc;
     u8 *dst = self->field_110 + off;
     if (__builtin_expect(len > 0xfff, 1)) {
-        D_00559610.memcpy_fn(dst, src, len);
+        gFiosAllocator.memcpy_fn(dst, src, len);
     } else {
         func_002A18D4(dst, src, len);
     }
@@ -82,7 +82,7 @@ void func_002EDFC4(RamCache *obj) {
     func_002EDE1C(obj);
     obj->vtable = &D_004CD9D8;
     u32 size = obj->field_e0 * obj->field_dc;
-    Manager *mgr = D_00559610.mgr;
+    Manager *mgr = gFiosAllocator.mgr;
     void *handle = mgr->vtable->alloc(mgr, (u64)size, 0x100c010c, 0, 0);
     obj->field_110 = (u8 *)handle;
     if (__builtin_expect(handle == NULL, 0)) {

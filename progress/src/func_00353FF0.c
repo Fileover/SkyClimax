@@ -1,6 +1,6 @@
 extern u32 D_004CD538[];
 extern u32 D_004CD4F0[];
-extern u32 D_004CAF80[];
+extern u32 vtable_std_locale_facet[];
 extern u32 B_016E9DA0;
 extern void func_000F3ED0(void *);
 extern void func_000F4444(void *);
@@ -32,7 +32,7 @@ void func_00355068(Obj355068 *self) {
     if (self->f10 != NULL) func_000F4444(self->f10);
     if (self->f14 != NULL) func_000F4444(self->f14);
     if (self->f18 != NULL) func_000F4444(self->f18);
-    self->vptr = (u32)D_004CAF80;
+    self->vptr = (u32)vtable_std_locale_facet;
 }
 
 typedef struct {

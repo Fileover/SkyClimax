@@ -1,6 +1,6 @@
 extern void *D_004CD538;
 extern void *D_004CD4F0;
-extern void *D_004CAF80;
+extern void *vtable_std_locale_facet;
 extern void *D_004CD390;
 void func_000F4444(u32);
 void func_000F3ED0(u32);
@@ -15,7 +15,7 @@ void func_003549E8(Obj *this) {
     switch (this->p10) { case 0: break; default: func_000F4444(this->p10); break; }
     switch (this->p14) { case 0: break; default: func_000F4444(this->p14); break; }
     switch (this->p18) { case 0: break; default: func_000F4444(this->p18); break; }
-    this->vtable=(u32)&D_004CAF80;
+    this->vtable=(u32)&vtable_std_locale_facet;
     func_000F3ED0((u32)this);
 }
 void func_0035438C(Obj *this) {
@@ -23,7 +23,7 @@ void func_0035438C(Obj *this) {
     switch (this->p8) { case 0: break; default: func_000F4444(this->p8); break; }
     switch (this->p10) { case 0: break; default: func_000F4444(this->p10); break; }
     switch (this->p14) { case 0: break; default: func_000F4444(this->p14); break; }
-    this->vtable=(u32)&D_004CAF80;
+    this->vtable=(u32)&vtable_std_locale_facet;
     func_000F3ED0((u32)this);
 }
 void func_00354AA0(Obj *this) {
@@ -33,6 +33,6 @@ void func_00354AA0(Obj *this) {
     switch (this->p10) { case 0: break; default: func_000F4444(this->p10); break; }
     switch (this->p14) { case 0: break; default: func_000F4444(this->p14); break; }
     switch (this->p18) { case 0: break; default: func_000F4444(this->p18); break; }
-    this->vtable=(u32)&D_004CAF80;
+    this->vtable=(u32)&vtable_std_locale_facet;
     func_000F3ED0(id);
 }

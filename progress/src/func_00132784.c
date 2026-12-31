@@ -1,4 +1,4 @@
-extern u8 B_014976B8[];
+extern u8 gPlayerSingleton[];
 
 typedef struct {
     u8 pad00[0x48];
@@ -17,7 +17,7 @@ extern void func_00061BCC(u32, u32, f32);
 extern void func_001A32B4(u32);
 
 static inline u8 *get_player(void) {
-    u64 base = (u32)B_014976B8;
+    u64 base = (u32)gPlayerSingleton;
     u8 *ptr = *(u8 **)base;
     if (ptr == NULL) {
         ptr = (u8 *)(u32)(base + 4);

@@ -1,9 +1,9 @@
-extern char B_0153F850[];
+extern char gGameStateBlock[];
 s32 func_001E5880(s32 id) {
     u32 i = id - 1;
     u32 off = (i << 4) - (i << 2) + 0x180000;
     if (i > 30) return 0;
-    return *(u32 *)((u8 *)B_0153F850 - 0x7dc0 + off) >> 31;
+    return *(u32 *)((u8 *)gGameStateBlock - 0x7dc0 + off) >> 31;
 }
 
 typedef struct { u8 pad[0x30]; u8 enabled; u8 bound; u8 pad2[2]; u32 tile; } TileObj;
@@ -30,12 +30,12 @@ void func_001E4ABC(void *obj) {
 typedef struct Ctx Ctx;
 struct __attribute__((may_alias)) Ctx { u32 *begin; u32 *end; u32 *current; s32 (*callback)(Ctx *, u32); };
 typedef Ctx * __attribute__((may_alias)) CtxPtr;
-extern CtxPtr B_016EB63C;
+extern CtxPtr g_gcm_context;
 typedef struct { u8 pad0[4]; u32 flags; u8 pad8[0x50]; u32 arg; } EventObj;
 void func_001E73B0(EventObj *obj, u32 arg) {
     obj->flags |= 0x4000;
     obj->arg = arg;
-    Ctx *ctx = B_016EB63C;
+    Ctx *ctx = g_gcm_context;
     if (ctx->current + 2 > ctx->end) {
         if (ctx->callback(ctx, 2) != 0) return;
     }

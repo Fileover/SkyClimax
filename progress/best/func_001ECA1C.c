@@ -13,11 +13,11 @@ typedef struct {
     u32 mode;
 } FogState;
 
-extern FogState B_0153F850;
+extern FogState gGameStateBlock;
 extern f32 B_015CE138[4];
 
 void func_001ECAD4(u32 pname, const void *params) {
-    FogState *s = &B_0153F850;
+    FogState *s = &gGameStateBlock;
     s->flags |= 0x80;
     switch (pname) {
     case 0x0b61:
@@ -65,7 +65,7 @@ void func_001ECAD4(u32 pname, const void *params) {
 }
 
 void func_001EC984(u32 pname, u32 param) {
-    FogState *s = &B_0153F850;
+    FogState *s = &gGameStateBlock;
     const void *params = &param;
     s->flags |= 0x80;
     switch (pname) {

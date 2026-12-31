@@ -1,9 +1,9 @@
-__attribute__((noinline)) void func_00222360(void *p) {
-    *(volatile int *)p = 1;
+__attribute__((noinline)) void func_00222360(u64 p) {
+    *(volatile int *)(u32)p = 1;
 }
 
 void func_00347060(char *p) {
     u32 vptr = *(u32 *)p;
-    s32 offset = *(s32 *)(u64)(vptr - 24);
-    func_00222360(p + offset);
+    s32 off = ((s32 *)(u32)vptr)[-6];
+    func_00222360((s64)p + off);
 }

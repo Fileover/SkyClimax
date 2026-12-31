@@ -18,7 +18,7 @@ typedef struct {
     s32 f8E854;
 } Global153F850;
 
-extern Global153F850 B_0153F850;
+extern Global153F850 gGameStateBlock;
 extern Obj15CDA1C B_015CDA1C;
 
 extern void _ext_side_effect(void);
@@ -36,15 +36,15 @@ void func_001F1340(void *a, void *b, void *c) {
 }
 
 void func_001F13A8(u32 *a, u32 *b) {
-    s32 idx = B_0153F850.fb8 - 1;
+    s32 idx = gGameStateBlock.fb8 - 1;
     if (idx < 0) {
-        idx = B_0153F850.fb4 - 1;
+        idx = gGameStateBlock.fb4 - 1;
     }
     if (a != NULL) {
-        *a = B_0153F850.sub.arr[idx];
+        *a = gGameStateBlock.sub.arr[idx];
     }
     if (b != NULL) {
-        *b = B_0153F850.fc4;
+        *b = gGameStateBlock.fc4;
     }
 }
 
@@ -52,7 +52,7 @@ s32 func_001F12A4(void) {
     if (func_001DC694() != 0) {
         return func_001F0660(&B_015CDA1C);
     }
-    if (B_0153F850.f8E854 != 0) {
+    if (gGameStateBlock.f8E854 != 0) {
         func_001EEB84(&B_015CDA1C);
         func_001EE14C(&B_015CDA1C);
         func_001EDDFC(&B_015CDA1C);

@@ -1,5 +1,5 @@
 extern void *D_004CD580[];
-extern void *D_004CAF80[];
+extern void *vtable_std_locale_facet[];
 void func_000F4444(u32);
 void func_000F3ED0(void *);
 
@@ -45,7 +45,7 @@ void func_003548E8(Obj3548E8 *self) {
     ((Union3548E8 *)base)->d1.v = (void *)1;
     ((Union3548E8 *)base)->d2.v = (void *)2;
     ((Union3548E8 *)base)->d3.v = (void *)3;
-    ((Union3548E8 *)base)->base.vptr = D_004CAF80;
+    ((Union3548E8 *)base)->base.vptr = vtable_std_locale_facet;
     func_000F3ED0(self);
 }
 

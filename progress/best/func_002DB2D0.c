@@ -32,7 +32,7 @@ typedef struct {
     u32 fd8;
 } Obj2DB880;
 
-extern const u8 D_00559610[];
+extern const u8 gFiosAllocator[];
 
 void func_002DB880(Obj2DB880 *self, u32 val) {
     SubC2DB *c = &self->subC;
@@ -46,7 +46,7 @@ void func_002DB880(Obj2DB880 *self, u32 val) {
     c->f10 = 0;
     c->f18 = 0;
     self->f90 = 0;
-    if (D_00559610[12] == 0) {
+    if (gFiosAllocator[12] == 0) {
         self->subA.a = val;
     }
 }

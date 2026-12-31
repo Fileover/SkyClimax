@@ -1,5 +1,5 @@
 extern void *D_004CD580[];
-extern void *D_004CAF80[];
+extern void *vtable_std_locale_facet[];
 void func_000F4444(u32);
 void func_000F3ED0(u32);
 
@@ -27,7 +27,7 @@ void func_003548E8(Obj3548E8 *self) {
         func_000F4444(self->field_c);
         break;
     }
-    *(ptr_ma_8E8 *)base = D_004CAF80;
+    *(ptr_ma_8E8 *)base = vtable_std_locale_facet;
     func_000F3ED0((u32)self);
 }
 

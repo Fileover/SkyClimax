@@ -1,6 +1,6 @@
 extern u32 D_004CD538[];
 extern u32 D_004CD4F0[];
-extern u32 D_004CAF80[];
+extern u32 vtable_std_locale_facet[];
 extern u32 D_004CD0C8[];
 extern u32 D_004CD0E0[];
 extern void func_000F4444(void *) __attribute__((nothrow));
@@ -11,7 +11,7 @@ extern void func_0030854C(void *);
 typedef struct { u32 vptr; } Facet550;
 typedef struct { u32 vptr; u32 f04; u32 f08; u32 f0c; u32 f10; u32 f14; u32 f18; } MPunct550;
 typedef struct { u32 vptr; u32 f04; u32 f08; u32 f0c; u32 f10; u32 f14; u32 f18; } Byname550;
-static inline void facet_dtor550(Facet550 **p) { (*p)->vptr=(u32)D_004CAF80; }
+static inline void facet_dtor550(Facet550 **p) { (*p)->vptr=(u32)vtable_std_locale_facet; }
 static inline void mpunct_dtor550(MPunct550 **p) {
  MPunct550 *self=*p;
  Facet550 *f __attribute__((cleanup(facet_dtor550)))=(Facet550 *)self;

@@ -6,11 +6,11 @@ typedef struct {
     u32 flags;
 } Struct_B_0153F850;
 
-extern Struct_B_0153F850 B_0153F850;
+extern Struct_B_0153F850 gGameStateBlock;
 extern float B_015CE138[4];
 
 void func_001ECAD4(u32 r3, float *r4) {
-    Struct_B_0153F850 *r10 = &B_0153F850;
+    Struct_B_0153F850 *r10 = &gGameStateBlock;
     r3 -= 0xb61;
     r10->flags |= 0x80;
     if (r3 <= 5) {

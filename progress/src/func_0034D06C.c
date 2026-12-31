@@ -1,5 +1,5 @@
 extern void *D_004CD4F0[];
-extern void *D_004CAF80[];
+extern void *vtable_std_locale_facet[];
 void func_000F4444(u32);
 
 typedef struct {
@@ -21,7 +21,7 @@ void func_00354B5C(Obj354B5C *self) {
     switch (self->f10) { case 0: break; default: func_000F4444(self->f10); break; }
     switch (self->f14) { case 0: break; default: func_000F4444(self->f14); break; }
     switch (self->f18) { case 0: break; default: func_000F4444(self->f18); break; }
-    *(ptr_ma_B5C *)base = D_004CAF80;
+    *(ptr_ma_B5C *)base = vtable_std_locale_facet;
 }
 
 typedef struct {

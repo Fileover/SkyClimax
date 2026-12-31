@@ -25,7 +25,7 @@ typedef struct {
     PlayerObj fallback;
 } SingletonHolder;
 
-static SingletonHolder B_014976B8;
+static SingletonHolder gPlayerSingleton;
 
 extern u8 func_000C2908(void);
 extern s32 func_000ED3E0(void);
@@ -33,7 +33,7 @@ extern u8 func_00152A6C(void *, void *);
 extern void func_001A32B4(u32);
 
 static inline PlayerObj *get_player(void) {
-    return B_014976B8.ptr ? B_014976B8.ptr : &B_014976B8.fallback;
+    return gPlayerSingleton.ptr ? gPlayerSingleton.ptr : &gPlayerSingleton.fallback;
 }
 
 s32 func_00132804(void) {

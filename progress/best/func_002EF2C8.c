@@ -16,7 +16,7 @@ typedef struct {
     Manager *mgr;
 } ManagerHolder;
 
-extern ManagerHolder D_00559610;
+extern ManagerHolder gFiosAllocator;
 
 typedef struct {
     void *vtable;
@@ -38,7 +38,7 @@ void func_002EF2C8(RamCache *obj) {
     void *handle = obj->field_110;
     obj->vtable = &D_004CD9D8;
     if (__builtin_expect(handle != NULL, 1)) {
-        Manager *mgr = D_00559610.mgr;
+        Manager *mgr = gFiosAllocator.mgr;
         mgr->vtable->free(mgr, handle, 0x100c010c, 0, 0);
     }
     if (D_00559650[0] != 0) {

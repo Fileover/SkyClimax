@@ -9,14 +9,14 @@ struct Container {
     struct S fallback;
 };
 
-extern struct Container B_014976B8;
+extern struct Container gPlayerSingleton;
 
 u32 func_00132670(void) {
     struct S *s;
-    if (B_014976B8.ptr != 0) {
-        s = (struct S *)(u64)B_014976B8.ptr;
+    if (gPlayerSingleton.ptr != 0) {
+        s = (struct S *)(u64)gPlayerSingleton.ptr;
     } else {
-        s = &B_014976B8.fallback;
+        s = &gPlayerSingleton.fallback;
     }
     return s->bit;
 }

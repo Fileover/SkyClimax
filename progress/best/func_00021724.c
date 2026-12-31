@@ -1,5 +1,11 @@
 typedef struct { u32 v[9]; } Rec;
-void func_00021724(s32 dst, Rec *src, s32 n) {
+void func_00021724(s32 dst_in, Rec * src_in, s32 n_in) {
+    s32 dst;
+    Rec * src;
+    s32 n;
+    dst = dst_in;
+    src = src_in;
+    n = n_in;
     if (!dst || !src || n <= 0) return;
     do {
         s32 index = src->v[0];

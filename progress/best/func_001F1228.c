@@ -8,7 +8,7 @@ typedef struct {
     void *f8E854;
 } Global153F850;
 
-extern Global153F850 B_0153F850;
+extern Global153F850 gGameStateBlock;
 extern Obj15CDA1C B_015CDA1C;
 
 extern void _ext_side_effect(void);
@@ -24,7 +24,7 @@ s32 func_001F12A4(void) {
     if (func_001DC694() != 0) {
         return func_001F0660(&B_015CDA1C);
     }
-    if (B_0153F850.f8E854 != NULL) {
+    if (gGameStateBlock.f8E854 != NULL) {
         u32 p = (u32)&B_015CDA1C;
         func_001EEB84((Obj15CDA1C *)p);
         func_001EE14C((Obj15CDA1C *)p);

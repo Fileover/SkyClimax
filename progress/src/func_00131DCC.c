@@ -1,7 +1,7 @@
-extern u8 B_014976B8[];
+extern u8 gPlayerSingleton[];
 
 static inline u8 *get_cam(void) {
-    u64 base = (u32)B_014976B8;
+    u64 base = (u32)gPlayerSingleton;
     u8 *ptr = *(u8 **)base;
     if (ptr == NULL) {
         ptr = (u8 *)(u32)(base + 4);

@@ -10,7 +10,7 @@ typedef struct {
     u32 f6c;
 } Obj918E8;
 
-void func_000918E8(Obj918E8 *self, const u32 *p4, const f32 *p5, const Mat44_91 *p6, s32 flag7) {
+void func_000918E8(Obj918E8 *self, const u32 *p4, const f32 *p5, const Mat44_91 *p6, f32 unused_parameter, s32 flag7) {
     if (p6 != NULL) {
         __builtin_memcpy(&self->mat, p6, sizeof(Mat44_91));
     }
