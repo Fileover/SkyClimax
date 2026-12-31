@@ -67,7 +67,10 @@ void func_0014FC7C(ObjFC7C *self) {
         self->f1c = 3;
         return;
     }
-    if (st == 1 || st == 3) {
+    if (st == 1) {
+        self->f1c = 2;
+        return;
+    } else if (st == 3) {
         self->f1c = 2;
         return;
     }

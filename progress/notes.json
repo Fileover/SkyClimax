@@ -3514,5 +3514,145 @@
   "score_before": 860,
   "score_after": 860,
   "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:2175de5951deb67606e1d2d12d9f20f00935ed4ba3a83d85f6729e93f2c56024"
+ },
+ {
+  "function": "func_0001E30C",
+  "text": "0x1E30C..0x1E327 is not a standalone function: it is the GCC -fexceptions cleanup landing pad of func_0001E074 (0x1E074..0x1E30B), split off because the parent ends with `blr` at 0x1E308. It reads incoming r31 (the 0x180-byte buffer allocated at 0x1E09C via func_000F4140) and writes r29 with no prologue/epilogue; func_0001E074 saves r29/r31 at 0x1E090/0x1E080 and restores them at 0x1E2F8/0x1E300. Pad: mr r29,r3; clrldi r3,r31,0x20; bl func_000F3ED0; nop; mr r3,r29; bl _Unwind_Resume; nop. Compare already-matched func_0023BE38 (0x23BE38, 108 bytes): its identical cleanup pad at 0x23BE8C is inside the same function extent and is produced in C with a `__attribute__((cleanup(...)))` guard (generating the landing pad after the normal path). As a standalone C function here it cannot be produced: plain C cannot read incoming r31; `register u32 r31 asm(\"r31\")` is rejected by the judge as inline assembly; and propose_change(join_previous) is unsupported on PS3 (\"Boundary repairs currently support mapped MIPS ROM projects\"). Correct fix is to merge this pad into func_0001E074's extent (then a cleanup guard on func_0001E074 can generate it).",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798743524.6028128,
+  "score_before": 875,
+  "score_after": 875
+ },
+ {
+  "function": "func_000F490C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 0; 7 differing rows (7 register; advisory).\nTarget: li r0, 8\nCandidate: li r11, 8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: li r0, 8 | C: li r11, 8\nr T: lis r9, 0x3f80 | C: lis r0, 0x3f80\nr T: li r11, 0 | C: li r9, 0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798744358.875767,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:e58e09c04605bea87df151d8a74c94d1d0a772146742e80ece822b566d3c3c6d"
+ },
+ {
+  "function": "func_00310448",
+  "text": "Verified not a standalone C function: 0x00310448..0x0031047B is a GCC C++ EH cleanup landing pad immediately after func_003103E0's blr at 0x00310444. No prologue/LR save; depends on live r31=this+0x50 and r30=this from caller; calls 0x18F9C (clrldi r3,r31+0x18), then 0x15065C (clrldi r3,r30), then _Unwind_Resume; branch at 0x310478 loops back to 0x31045C (infinite catch/cleanup loop). No return. Set_aside proposed (not applied, awaiting review). Historical attempts failed because compiler necessarily emits a prologue for any standalone C function.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798744444.1894178,
+  "score_before": 1235,
+  "score_after": 1235
+ },
+ {
+  "function": "func_003103AC",
+  "text": "Confirmed GCC C++ EH cleanup landing pad for deleting destructor func_00310334 (ends 0x3103A8 blr). Starts 0x3103AC with no prologue/LR save; reads live r29=this, r31=this+0x50 from destructor; calls func_00018F9C(clrldi(r31+0x18)), func_0015065C(clrldi(r29)), _Unwind_Resume(r31); branch 0x3103DC loops to .L003103C0. No blr/return. Set_aside proposed. No standalone C can match this extent.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798744454.0246067,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "func_000F48D8",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 0; 5 differing rows (5 register; advisory).\nTarget: lis r0, 0x3f80\nCandidate: lis r9, 0x3f80\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: lis r0, 0x3f80 | C: lis r9, 0x3f80\n  = li r11, 8\nr T: li r9, 0 | C: li r0, 0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798744645.3208435,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:6fe0a1ec0c14683723935010c00d2216e799579f8a6b6dfc53978e09d88c9196"
+ },
+ {
+  "function": "func_000F48AC",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 0; 10 differing rows (5 register, 5 operand; advisory).\nTarget: li r0, 0\nCandidate: li r11, 0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: li r0, 0 | C: li r11, 0\nr T: li r9, 0 | C: li r0, 0\nr T: lis r11, 0x3f80 | C: lis r9, 0x3f80\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798744907.8141243,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:a22608d514d459ceed25c5364c18a73850e8277f81bbb87836eea45f7c980bf3"
+ },
+ {
+  "function": "func_0025C8A0",
+  "text": "Confirmed GCC C++ EH cleanup landing pad for func_0025C83C (blr at 0x25C89C). At 0x25C8A0 saves exception ptr r3 into r29; no prologue/LR save; reads live r31=this; stores D_004CCDD0 vtable at this+0x18, calls func_0023C8D0, then _Unwind_Resume(r29); ends after nop with no return. Set_aside proposed; no standalone C can match this extent.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798744926.8210218,
+  "score_before": 1070,
+  "score_after": 1070
+ },
+ {
+  "function": "func_001D32AC",
+  "text": "Confirmed GCC C++ EH cleanup landing pad after func_001D322C (blr at 0x1D32A8). No prologue; reads live r31=&local std::string, saves exception ptr r3 in r29, calls func_0030A0C8(r31,1,0), then _Unwind_Resume(r29); ends nop no blr. Set_aside proposed; no standalone C can match.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798744948.5800867,
+  "score_before": 625,
+  "score_after": 625
+ },
+ {
+  "function": "func_0006935C",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798745013.6819985,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:50dcf45885cc9f5eddcba32630630d8a9cede668026a72f5f6e7d1d46ebe2641"
+ },
+ {
+  "function": "func_00346EC8",
+  "text": "func_00346EC8 is a C++ virtual-base (vcall-offset) thunk generated directly by GCC's C++ backend (rs6000_output_mi_thunk): lwz r12,0(r3); lwz r12,-0x20(r12); extsw r12,r12; add r3,r3,r12; b func_00220FB4. It is not expressible by compiling pure C: the 32-bit vptr load plus sign-extended offset addition and direct branch cannot be emitted with the required r12 scratch/ABI sequence; best C attempt scores 235 (extra instructions and wrong registers). No inline asm is permitted for this function.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798745036.495877,
+  "score_before": 375,
+  "score_after": 375
+ },
+ {
+  "function": "func_00346FB8",
+  "text": "func_00346FB8 is the same C++ virtual-base vcall-offset thunk family as func_00346EC8, generated by GCC's C++ backend: lwz r12,0(r3); lwz r12,-0x1c(r12); extsw r12,r12; add r3,r3,r12; b func_00221C60. Pure C cannot emit this exact r12-based sequence and tail branch; best C attempt scores 235. No inline asm allowed.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798745044.7432683,
+  "score_before": 375,
+  "score_after": 375
+ },
+ {
+  "function": "func_00346E78",
+  "text": "func_00346E78 is the same C++ virtual-base vcall-offset thunk family, GCC C++ backend output: lwz r12,0(r3); lwz r12,-0x14(r12); extsw r12,r12; add r3,r3,r12; b func_00220C3C. Pure C cannot reproduce the folded r12 load/sign-extend sequence and direct tail branch; best C 235. No inline asm allowed.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798745048.7967288,
+  "score_before": 570,
+  "score_after": 570
+ },
+ {
+  "function": "func_00346FA4",
+  "text": "func_00346FA4 is the same C++ virtual-base vcall-offset thunk family, emitted by GCC's C++ backend: lwz r12,0(r3); lwz r12,-0x10(r12); extsw r12,r12; add r3,r3,r12; b func_00221B9C. Not expressible in pure C under PPU GCC; best C attempt 430. No inline asm allowed.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798745052.817073,
+  "score_before": 570,
+  "score_after": 570
+ },
+ {
+  "function": "func_002B71F4",
+  "text": "func_002B71F4 is a detached C++ exception-cleanup landing pad split off after func_002B71A4's blr. It uses incoming r3 (exception pointer), saves it in callee-saved r29 without any prologue/save (the caller func_002B71A4 has already saved r29), calls func_002A7C30(0), restores r3 from r29, and tail/calls _Unwind_Resume. Normal C would emit a prologue/epilogue to preserve r29 across the call and cannot produce a bare landing pad; no pure C construct can omit that save or assume caller-saved r29. Requires compiler-generated EH landing-pad/raw assembly handling.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798745063.7324867,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "func_0022E370",
+  "text": "func_0022E370 is a split-off C++ exception-cleanup landing pad: no prologue/frame, uses incoming callee-saved r25 from the enclosing function as the object argument, saves incoming r3 (unwind exception pointer) in callee-saved r29, calls func_0022E214(r25), restores r3 and calls _Unwind_Resume. Pure C cannot omit the prologue/epilogue or read an uninitialized callee-saved r25 from an enclosing frame. Compiler-generated EH landing-pad/raw-assembly output only.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798745069.288528,
+  "score_before": 520,
+  "score_after": 520
+ },
+ {
+  "function": "func_0023C088",
+  "text": "func_0023C088 is a split-off C++ EH cleanup landing pad for func_0023BFD8 (immediately after its blr). No prologue/epilogue; it preserves incoming exception pointer r3 in r29, reads live callee-saved r26 (the 'this' pointer maintained by func_0023BFD8), calls func_0023BD84(r26), restores r3 and calls _Unwind_Resume. Pure C cannot omit the frame or read an uninitialized callee-saved register from the enclosing function; requires compiler-generated EH/landing-pad or raw assembly handling.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798745074.5832229,
+  "score_before": 520,
+  "score_after": 520
+ },
+ {
+  "function": "func_00313F80",
+  "text": "func_00313F80 is a split-off C++ EH cleanup landing pad: 7 instructions, no prologue/epilogue, reads live callee-saved r30 as 'this' from the preceding destructor, loads its vptr, stores vtable D_004CA478 then D_004CA4B0 to the object at 0(r30)/0(r11), and calls _Unwind_Resume with the incoming exception pointer in r3. Pure C cannot omit the frame or initialize/read r30 from the enclosing function; requires compiler-generated EH/landing-pad or raw assembly.",
+  "by": "opencode-deepseek-v4.1-flash-free-2",
+  "created_at": 1798745077.9901166,
+  "score_before": 865,
+  "score_after": 865
  }
 ]

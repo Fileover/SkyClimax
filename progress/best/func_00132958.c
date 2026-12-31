@@ -73,12 +73,14 @@ void func_00132958(f32 add) {
     PlayerObj *p = get_player();
     f32 rem = 1.0f - p->gauge;
     f32 delta = (rem - add >= 0.0f) ? add : rem;
-    if (delta >= 0.8f) {
-        func_001A32B4(0x0001004B);
-    } else if (delta >= 0.4f) {
+    if (delta < 0.8f) {
+        if (delta >= 0.4f) {
         func_001A32B4(0x00010041);
     } else if (delta >= 0.1f) {
         func_001A32B4(0x00010047);
+    }
+    } else {
+        func_001A32B4(0x0001004B);
     }
     {
         f32 next = add + p->gauge;

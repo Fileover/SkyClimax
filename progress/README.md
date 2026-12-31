@@ -13,7 +13,7 @@ judge accepted them as matches.
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
 - **Progress:** 3835 matching function(s), 419 best attempt(s)
-- **Completion:** 3,835 / 11,519 functions (33.3%). 339 set aside, excluded from completion.
+- **Completion:** 3,835 / 11,516 functions (33.3%). 342 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder

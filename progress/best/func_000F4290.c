@@ -20,7 +20,7 @@ u64 func_000F4290(void) {
     u32 r = (*D_00565694)(0);
     if (r != 0) return r;
     u32 *p = func_0030770C(4);
-    *p = D_004CA688;
+    *p = (s32)&D_004CA688;
     do {
         r = func_00308CF0((u32)p, D_004CA674, D_004D2FD8);
         if (r != 0xffffffffull) _Unwind_Resume();

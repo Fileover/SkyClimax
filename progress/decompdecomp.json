@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798712395.7866461,
- "revision": 3494,
+ "saved_at": 1798746607.6869223,
+ "revision": 3536,
  "title": "After Burner Climax",
  "platform": "ps3",
  "game": {
@@ -5207,8 +5207,8 @@
   },
   "func_000F4290": {
    "vram": 1000080,
-   "best_score": 2614,
-   "best_by": "api-gpt-6-luna-high-1"
+   "best_score": 2609,
+   "best_by": "permuter"
   },
   "func_000F4334": {
    "vram": 1000244,
@@ -6167,8 +6167,8 @@
   },
   "func_00132958": {
    "vram": 1255768,
-   "best_score": 5121,
-   "best_by": "antigravity-gemini-4-neon-high-1"
+   "best_score": 4831,
+   "best_by": "permuter"
   },
   "func_00137520": {
    "vram": 1275168,
@@ -6522,8 +6522,8 @@
   },
   "func_0014FC7C": {
    "vram": 1375356,
-   "best_score": 2560,
-   "best_by": "opencode-deepseek-v4.1-flash-free-1"
+   "best_score": 2305,
+   "best_by": "permuter"
   },
   "func_0014FCF4": {
    "vram": 1375476,
@@ -85429,7 +85429,7 @@
    "name": "func_0030A870",
    "vram": 3188848,
    "size": 32,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_0030A890",
@@ -90655,7 +90655,7 @@
    "name": "func_0035488C",
    "vram": 3491980,
    "size": 32,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_003548AC",
@@ -91819,7 +91819,7 @@
    "name": "func_0037F39C",
    "vram": 3666844,
    "size": 24,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_0037F3B4",
@@ -95338,8 +95338,8 @@
   },
   {
    "address": 5025664,
-   "type": "u32[2]",
-   "source": "agent"
+   "type": "u32[]",
+   "source": "match"
   },
   {
    "address": 5025680,
@@ -96379,7 +96379,7 @@
   {
    "address": 5608976,
    "type": "ManagerHolder",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 5609040,
@@ -96678,8 +96678,8 @@
   },
   {
    "address": 21078488,
-   "type": "u8[184]",
-   "source": "agent"
+   "type": "char[]",
+   "source": "match"
   },
   {
    "address": 21591140,
@@ -96694,7 +96694,7 @@
   {
    "address": 21591736,
    "type": "SingletonHolder",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 21603828,
@@ -96744,7 +96744,7 @@
   {
    "address": 21765108,
    "type": "Manager",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 21765564,
@@ -96783,8 +96783,8 @@
   },
   {
    "address": 22017952,
-   "type": "u8[65536]",
-   "source": "agent"
+   "type": "char[]",
+   "source": "match"
   },
   {
    "address": 22164680,
@@ -96818,8 +96818,8 @@
   },
   {
    "address": 22280272,
-   "type": "struct GameStateBlock",
-   "source": "agent"
+   "type": "Global153F850",
+   "source": "match"
   },
   {
    "address": 22461192,
@@ -97148,8 +97148,8 @@
   },
   {
    "address": 24032828,
-   "type": "CellGcmContextData *",
-   "source": "agent"
+   "type": "CtxPtr",
+   "source": "match"
   },
   {
    "address": 24032888,
@@ -97964,6 +97964,42 @@
    "name": "func_00300098",
    "vram": 3145880,
    "asm_code": "makes a system call with sc: no compiler emits it, so it's hand-written assembly"
+  },
+  {
+   "name": "func_0030A870",
+   "vram": 3188848,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-deepseek-v4.1-flash-free-2), applied by opencode-deepseek-v4.1-flash-free-2: func_0030A870 (0x0030A870..0x0030A88F, 8 insns) is a detached GCC C++ EH cleanup landing pad immediately following func_0030A7DC's `blr` at 0x0030A86C (0x30A7DC saves r29/r30/r31 at 0x30A7E4..0x30A7FC). It has no prologue, LR save, or return. Target: `mr r29,r3` (save incoming exception pointer); `clrldi r3,r30,0x20` (read live callee-saved r30 = parent's `this`, set at 0x30A810 `mr r30,r3`); `bl func_002B3FB4`; nop; `mr r3,r29`; `bl _Unwind_Resume`; nop; nop. r29 is used as scratch without a save because the parent frame already saved it (0x78(r1)). No standalone C can produce this: any C function using a callee-saved register across a call must emit a prologue/frame (best historical pure-C attempt scored 975 with stdu/mflr/std r29 extra), and C cannot read an uninitialized live-in r30; `register ... asm(\"r30\")` is rejected by the judge as inline assembly. Boundary repairs (join_previous) are unsupported on PS3. The 0x30A870..0x30A88F pad belongs to the func_0030A7DC extent / EH metadata, not standalone C.",
+     "t": 1798745154.3289735
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (opencode-deepseek-v4.1-flash-free-2), applied by opencode-deepseek-v4.1-flash-free-2: func_0030A870 (0x0030A870..0x0030A88F, 8 insns) is a detached GCC C++ EH cleanup landing pad immediately following func_0030A7DC's `blr` at 0x0030A86C (0x30A7DC saves r29/r30/r31 at 0x30A7E4..0x30A7FC). It has no prologue, LR save, or return. Target: `mr r29,r3` (save incoming exception pointer); `clrldi r3,r30,0x20` (read live callee-saved r30 = parent's `this`, set at 0x30A810 `mr r30,r3`); `bl func_002B3FB4`; nop; `mr r3,r29`; `bl _Unwind_Resume`; nop; nop. r29 is used as scratch without a save because the parent frame already saved it (0x78(r1)). No standalone C can produce this: any C function using a callee-saved register across a call must emit a prologue/frame (best historical pure-C attempt scored 975 with stdu/mflr/std r29 extra), and C cannot read an uninitialized live-in r30; `register ... asm(\"r30\")` is rejected by the judge as inline assembly. Boundary repairs (join_previous) are unsupported on PS3. The 0x30A870..0x30A88F pad belongs to the func_0030A7DC extent / EH metadata, not standalone C."
+  },
+  {
+   "name": "func_0035488C",
+   "vram": 3491980,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-deepseek-v4.1-flash-free-2), applied by opencode-deepseek-v4.1-flash-free-2: func_0035488C (0x0035488C\u20130x003548AC) is the C++ exception cleanup landing pad of func_00354794, not a standalone C function. func_00354794's prologue saves r26, r29, r30 and its body loads r26 with D_004CD3F8/vtable_std_locale_facet (0x354828), r29 with *(this) (0x3547C4), and r30 with the new object from func_000F4140 (0x354814). The landing pad relies on those live callee-saved registers without any prologue: it saves the exception pointer r3 into r29, moves r30 into r3, stores r26 at 0(r30), calls func_000F3ED0(r30) (operator delete likely), restores r3 from r29 and tail-calls _Unwind_Resume; the final 0x3548A8 nop is the delay slot of that bl. No C for a standalone 32-byte function can avoid a prologue saving the callee-saved registers it uses or read live-in r26/r30. Historical best score 630 confirms a C prologue mismatch. Precedent: func_0037F39C was similarly set aside as a split-off EH landing pad.",
+     "t": 1798745246.8765848
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (opencode-deepseek-v4.1-flash-free-2), applied by opencode-deepseek-v4.1-flash-free-2: func_0035488C (0x0035488C\u20130x003548AC) is the C++ exception cleanup landing pad of func_00354794, not a standalone C function. func_00354794's prologue saves r26, r29, r30 and its body loads r26 with D_004CD3F8/vtable_std_locale_facet (0x354828), r29 with *(this) (0x3547C4), and r30 with the new object from func_000F4140 (0x354814). The landing pad relies on those live callee-saved registers without any prologue: it saves the exception pointer r3 into r29, moves r30 into r3, stores r26 at 0(r30), calls func_000F3ED0(r30) (operator delete likely), restores r3 from r29 and tail-calls _Unwind_Resume; the final 0x3548A8 nop is the delay slot of that bl. No C for a standalone 32-byte function can avoid a prologue saving the callee-saved registers it uses or read live-in r26/r30. Historical best score 630 confirms a C prologue mismatch. Precedent: func_0037F39C was similarly set aside as a split-off EH landing pad."
+  },
+  {
+   "name": "func_0037F39C",
+   "vram": 3666844,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-deepseek-v4.1-flash-free-2), applied by opencode-deepseek-v4.1-flash-free-2: Target @0x0037F39C..0x0037F3B4 (24 bytes, 6 insns) is a C++ EH landing pad split off the immediately preceding deleting destructor func_0037F358 (0x0037F358..0x0037F398, ends in blr @0x0037F398; reads its exception state). Target has no prologue and no blr: cmpdi cr7,r4,-1 (throwspec -1 filter); beq cr7,.L0037F3AC; bl _Unwind_Resume; nop; .L0037F3AC: clrldi r3,r3,0x20; bl func_0030854C (__cxa_call_unexpected). It reads incoming EH exception ptr r3 and selector r4 live-in, i.e. assembly-only MMIO unwind/filter code. No standalone C function can emit a non-prologue, non-returning EH landing-pad fragment. Next function func_0037F3B4 starts immediately after.",
+     "t": 1798745192.4710193
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (opencode-deepseek-v4.1-flash-free-2), applied by opencode-deepseek-v4.1-flash-free-2: Target @0x0037F39C..0x0037F3B4 (24 bytes, 6 insns) is a C++ EH landing pad split off the immediately preceding deleting destructor func_0037F358 (0x0037F358..0x0037F398, ends in blr @0x0037F398; reads its exception state). Target has no prologue and no blr: cmpdi cr7,r4,-1 (throwspec -1 filter); beq cr7,.L0037F3AC; bl _Unwind_Resume; nop; .L0037F3AC: clrldi r3,r3,0x20; bl func_0030854C (__cxa_call_unexpected). It reads incoming EH exception ptr r3 and selector r4 live-in, i.e. assembly-only MMIO unwind/filter code. No standalone C function can emit a non-prologue, non-returning EH landing-pad fragment. Next function func_0037F3B4 starts immediately after."
   },
   {
    "name": "sys_fs_0E2939E5",
