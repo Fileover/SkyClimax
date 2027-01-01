@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798746607.6869223,
- "revision": 3536,
+ "saved_at": 1798765332.1144607,
+ "revision": 3562,
  "title": "After Burner Climax",
  "platform": "ps3",
  "game": {
@@ -648,7 +648,33 @@
   }
  },
  "instructions": "",
- "knowledge": [],
+ "knowledge": [
+  "PPC64 exception landing pads that the disassembler places immediately after a parent function's return are not standalone C entry points. A normal C call to the unwinder's resume routine emits the platform minimum call frame and link-register save before the direct resume call, whereas the split pad reuses the parent frame and has no prologue. Naked attributes and explicit register-asm bindings are rejected by this judge, and a tail-call spelling changes the required direct call into a branch. Recognize the pattern by: location immediately after a parent return, no prologue, use of a parent ca"
+ ],
+ "knowledge_evidence": {
+  "PPC64 exception landing pads that the disassembler places immediately after a parent function's return are not standalone C entry points. A normal C call to the unwinder's resume routine emits the platform minimum call frame and link-register save before the direct resume call, whereas the split pad reuses the parent frame and has no prologue. Naked attributes and explicit register-asm bindings are rejected by this judge, and a tail-call spelling changes the required direct call into a branch. Recognize the pattern by: location immediately after a parent return, no prologue, use of a parent ca": {
+   "model": [
+    {
+     "by": "opencode-crux-alpha-free-high-1",
+     "value": "crux-alpha-free#high"
+    }
+   ],
+   "text": [
+    {
+     "by": "opencode-crux-alpha-free-high-1",
+     "value": "Two split pads observed: an 8-byte pad containing only the resume call+nop after a parent blr, and a 16-byte pad containing a repeated cleanup store through r31 before the resume call. A matched cleanup-attribute parent in the same project includes its equivalent landing pad inside the parent's function extent. Standalone extern-noreturn C adds stdu r1,-0x70(r1), mflr r0, std r0,0x80(r1) before the same call/nop; naked and register-asm attempts are rejected."
+    },
+    {
+     "by": "opencode-crux-alpha-free-high-1",
+     "value": "Independently verified on func_00147F44 (0x147F44-0x147F5F): follows func_00147EB8 blr at 0x147F40; target is `mr r29,r3; mr r3,r31; bl func_000F3ED0; nop; mr r3,r29; bl _Unwind_Resume; nop`. A two-argument standalone C approximation (revision b369ae1c554be8726f25) improved score 800->625 but diff still has unavoidable extra `stdu r1,-0x90(r1); mflr r0; std r29,0x78(r1); std r0,0xa0(r1)`, uses `mr r3,r4` instead of live-in `mr r3,r31`, and emits `clrldi r3,r29,0x20` before resume. Register-asm trials were rejected as inline assembly. Matched func_0023BE38 score 0 includes the same pad at 0x23BE8C inside the parent extent and uses `__attribute__((cleanup(...)))`."
+    },
+    {
+     "by": "opencode-crux-alpha-free-high-1",
+     "value": "func_0001E30C (0x1E30C, 28 bytes / 7 insns) is the EH cleanup pad of func_0001E074 (0x1E074..0x1E30B). Parent prologue: stdu r1,-0xa0(r1); std r31,0x98(r1)@0x1E080; std r29,0x88(r1)@0x1E090; allocates 0x180 via func_000F4140 then mr r31,r3 @0x1E0A8; epilogue ld r29,0x88(r1)@0x1E2F8; ld r31,0x98(r1)@0x1E300; addi r1,0xa0; blr @0x1E308. Pad bytes: mr r29,r3; clrldi r3,r31,0x20; bl func_000F3ED0; nop; mr r3,r29; bl _Unwind_Resume; nop. Matched twin func_0023BE38 (revision a0cabaf2696fd4ff9ddd, score 0) contains the same pad at 0x23BE8C inside its own 27-insn extent, produced by `Obj23BE38 *guard __attribute__((cleanup(cleanup_23BD84))) = self;` where the static-inline cleanup calls the destructor func_0023BD84. This session independently re-confirmed: register-asm source rejected (revision 2c7669e567b9013aa576 compile error \"inline assembly is not allowed\"); saved baseline revision b1c3b54616c2418ce241 score 875; three prior agents plus 14+ local variants all gave 875/identical output. Sibling detached pads of the same family: func_000E27D0 (uses mr r3,r31), func_0034EBDC / func_0034EB30 / func_0034ABDC / func_0034AB34 (r30, cleanup func_0023C8D0 etc)."
+    }
+   ]
+  }
+ },
  "claim_order": "",
  "priority": [],
  "auto_compiler": true,
@@ -6302,8 +6328,8 @@
   },
   "func_00147F44": {
    "vram": 1343300,
-   "best_score": 800,
-   "best_by": "restored"
+   "best_score": 625,
+   "best_by": "opencode-crux-alpha-free-high-1"
   },
   "func_001484B0": {
    "vram": 1344688,
@@ -6737,8 +6763,8 @@
   },
   "func_0015230C": {
    "vram": 1385228,
-   "best_score": 650,
-   "best_by": "api-gpt-6-luna-high-1"
+   "best_score": 640,
+   "best_by": "permuter"
   },
   "func_001523B8": {
    "vram": 1385400,
@@ -7252,8 +7278,8 @@
   },
   "func_0016BB48": {
    "vram": 1489736,
-   "best_score": 2510,
-   "best_by": "opencode-deepseek-v4.1-flash-free-1"
+   "best_score": 2115,
+   "best_by": "permuter"
   },
   "func_0016BBE4": {
    "vram": 1489892,
@@ -7747,8 +7773,8 @@
   },
   "func_001A54A0": {
    "vram": 1725600,
-   "best_score": 1460,
-   "best_by": "antigravity-gemini-4-neon-high-1"
+   "best_score": 1415,
+   "best_by": "permuter"
   },
   "func_001A552C": {
    "vram": 1725740,
@@ -8657,8 +8683,8 @@
   },
   "func_001C3FA0": {
    "vram": 1851296,
-   "best_score": 1014,
-   "best_by": "api-gpt-6-luna-high-1"
+   "best_score": 604,
+   "best_by": "permuter"
   },
   "func_001C431C": {
    "vram": 1852188,

@@ -3654,5 +3654,94 @@
   "created_at": 1798745077.9901166,
   "score_before": 865,
   "score_after": 865
+ },
+ {
+  "function": "func_002223A0",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "opencode-crux-alpha-free-high-1",
+  "created_at": 1798749347.2994885,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:c3f4be59ff39d5561be4e89420a1a786b372757e985f8eee15dd2bf0d7dd6527"
+ },
+ {
+  "function": "func_001C3F90",
+  "text": "Boundary/EH finding: this 16-byte block is the out-of-line exception landing pad of preceding func_001C3F44, not a normal standalone function. It starts immediately after parent blr at 0x1C3F8C, has no prologue, uses parent live-in r31, repeats parent's D_004CAE08 cleanup store, then calls _Unwind_Resume. Matched func_0023BE38 is the same cleanup-attribute pattern and its extent includes the equivalent pad after the normal path. propose_change(join_previous) is unavailable for this PPU/non-MIPS adapter. Pure C standalone attempts: saved baseline with empty local _Unwind_Resume scores 305; extern noreturn _Unwind_Resume (with and without noreturn on func itself) scores 465 and adds stdu/mflr/std prologue, uses r3 instead of r31, and emits lwz r0,0(r2)/linker TOC diagnostic. register ... asm(\"r31\") is rejected as inline asm. Next step: work/claim func_001C3F44 and either reproduce its exact 76-byte normal path without an emitted pad or obtain/request a PPU boundary merge so 0x1C3F90-0x1C3F9C is included in the parent.\n\nSplit EH landing pad for preceding func_001C3F44, not a viable standalone C function at this extent. Evidence: immediately follows parent blr at 0x1C3F8C; no prologue; uses parent live-in r31; repeats parent D_004CAE08 cleanup store; then bl _Unwind_Resume + nop. Matched func_0023BE38 shows same cleanup-attribute landing pad included in parent extent. propose_change(join_previous, apply=true) rejected: boundary repairs currently support mapped MIPS ROM projects only. Trials: saved baseline empty local _Unwind_Resume score 305; extern noreturn _Unwind_Resume with u32* p score 465 with extra prologue, r3 vs r31, TOC/linker diagnostic; func noreturn unchanged 465; register asm r31 rejected. Restored saved_best 4e71831e8e0a90369174. Correct fix is parent-level cleanup/EH reconstruction or PPU boundary merge into func_001C3F44.",
+  "by": "opencode-crux-alpha-free-high-1",
+  "created_at": 1798749752.8794405,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:e0345f5de2633fc5fec398ad9acc03d0a524868124dc6f888e08dd377bd7895a"
+ },
+ {
+  "function": "func_0016BBE4",
+  "text": "Confirmed split EH resume pad for func_0016BB48: parent ends blr at 0x16BBE0; this 8-byte block at 0x16BBE4 is exactly `bl _Unwind_Resume; nop`; next func_0016BBEC starts 0x16BBEC and is matched as a tail-call wrapper. Minimal extern noreturn C (revision 1d5ebbaa) scores 310 vs saved 300 and emits the PPC64 ABI call frame `stdu r1,-0x70(r1); mflr r0; std r0,0x80(r1)` before the same bl/nop. The target has no frame because it executes inside parent's frame. `__attribute__((naked,noreturn))` was rejected by the judge (\"section/naked attributes are not allowed\"); register asm is also rejected. Tail-call spelling was already tried by prior agents and yields b rather than bl. Do not repeat standalone call variants; correct unit is parent func_0016BB48 / PPU boundary merge.\n\nSplit EH resume pad for preceding func_0016BB48, not a standalone C function at this extent. Parent func_0016BB48 ends blr at 0x16BBE0; target 0x16BBE4-0x16BBE8 is exactly `bl _Unwind_Resume; nop`; next func_0016BBEC starts 0x16BBEC and is matched as a tail-call wrapper. Minimal extern noreturn C (revision 1d5ebbaa) scores 310 vs saved 300 and emits PPC64 ABI frame `stdu r1,-0x70(r1); mflr r0; std r0,0x80(r1)` before the same bl/nop; target has no frame because it runs in parent frame. `__attribute__((naked,noreturn))` was rejected by judge; register asm is rejected; prior tail-call spelling yields b rather than bl. Restored saved_best 855234a7b79a71f34fce. Correct fix is parent-level EH reconstruction or PPU boundary merge into func_0016BB48. Handoff: work func_0016BB48 as EH owner; do not repeat standalone wrapper variants.",
+  "by": "opencode-crux-alpha-free-high-1",
+  "created_at": 1798750125.0141847,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:03e639de447927752ed1369e2f15c55f0401b5036416e430668585e78f857151"
+ },
+ {
+  "function": "func_00147F44",
+  "text": "Boundary/EH finding (revision b369ae1c554be8726f25, best standalone score 625): this 28-byte fragment is the split exception-cleanup landing pad of preceding func_00147EB8, not an independent function. Parent normal path ends `blr` at 0x147F40; pad at 0x147F44 has no prologue, saves exception r3->r29, passes parent live r31 (allocated object from func_000F4140) to matched func_000F3ED0, then resumes via _Unwind_Resume. Next real function is func_00147F60 at 0x147F60; descriptor/table at 0x4D4748 lists 0x147EB8 then 0x147F60 with no 0x147F44 entry. This session's standalone trials: global/local `register ... asm(\"rN\")` rejected as inline asm; extern noreturn one-arg/zero scored 820; two-arg `(void*,u32)` scored 625; uninitialized u32 scored 820. Best diff still has unavoidable frame (`stdu r1,-0x90(r1); mflr; std r29,0x78; std r0,0xa0`), `mr r3,r4` instead of live `mr r3,r31`, and `clrldi r3,r29,0x20` before resume. Matched func_0023BE38 score 0 proves the same pad belongs inside parent extent and is generated by `__attribute__((cleanup(...)))`. Next step: claim/work func_00147EB8 (candidate 5d08fb98decc214a5098, score 790), extend/reconstruct its extent through 0x147F60, and model the allocation guard with a static-inline cleanup that calls func_000F3ED0(h); null/dismiss the guard after successful ownership transfer so normal path has no cleanup call but exceptional path emits this pad. PPU join_previous boundary proposal is unsupported by adapter; leave merge to boundary review.\n\nSplit PPU GCC EH cleanup landing pad for preceding func_00147EB8, not a viable standalone C extent. Parent normal path ends blr at 0x147F40; target 0x147F44-0x147F5F has no prologue, saves exception r3->r29, passes parent live r31 (set at 0x147EE0 from func_000F4140) to matched func_000F3ED0, then calls _Unwind_Resume(r29). Next real func_00147F60 starts 0x147F60; table at 0x4D4748 lists 0x147EB8 then 0x147F60, no 0x147F44 entry. Register-asm bindings are rejected; ordinary standalone C adds a frame and cannot read live r31. Measured variants: one-arg/zero and uninitialized u32 score 820; two-arg (void*,u32) best 625 at b369ae1c554be8726f25, still with extra frame, r4 instead of r31, and clrldi before resume. Matched func_0023BE38 score 0 includes same pad in parent via cleanup attribute. PPU join_previous unsupported; merge/reconstruct in parent func_00147EB8 (5d08fb98decc214a5098, 790) through 0x147F60. Knowledge #8589934593 backed.",
+  "by": "opencode-crux-alpha-free-high-1",
+  "created_at": 1798751127.4420004,
+  "score_before": 800,
+  "score_after": 625,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:80224e4a982797e5f6e8eda6d1c64d39aae2c49d8db8664712d435febdf3c9e5"
+ },
+ {
+  "function": "func_00347060",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "opencode-crux-alpha-free-high-1",
+  "created_at": 1798755709.6178632,
+  "score_before": 375,
+  "score_after": 375,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:abfde9c731cfcfea0b7abbd3fb53e5e32664cbd32cbe573cc9e49d0db6d94dd9"
+ },
+ {
+  "function": "func_0001E30C",
+  "text": "Detached GCC -fexceptions cleanup landing pad \u2014 NOT a standalone C function and NOT hand-written asm. 0x1E30C..0x1E327 (7 insns/28B) is the EH cleanup pad of func_0001E074 (0x1E074..0x1E30B), whose normal path ends epilogue+blr at 0x1E308. Parent: li r3,0x180; bl func_000F4140; mr r31,r3 @0x1E0A8 (allocates 0x180 object); saves r31/r29 in prologue (std 0x98(r1)@0x1E080, 0x88(r1)@0x1E090) and restores in epilogue (ld r29@0x1E2F8, ld r31@0x1E300). Pad: mr r29,r3; clrldi r3,r31,0x20; bl func_000F3ED0; nop; mr r3,r29; bl _Unwind_Resume; nop (destroys r31 object during unwind, then resumes).\n\nWhy no standalone C: the fragment reads inherited callee-saved r31 (never defined in the fragment; ordinary args arrive r3-r10) and writes r29 without saving it because it reuses the parent frame and never returns. Any normal C that keeps a value live across a call allocates+spills a callee-saved reg and emits the minimum frame/LR save, so entry never matches. `register ... asm(\"rN\")` globals and __attribute__((naked)) are rejected by the judge source filter; spelling _Unwind_Resume as a tail/return call lowers the required `bl` into a `b`. Baseline rev b1c3b54616c2418ce241 scores 875; this session's register-asm rev 2c7669e567b9013aa576 was a compile error; 3 prior agents and 14+ local variants all gave 875/identical output.\n\nPROVEN FIX (needs boundary action, not more C tuning): merge this pad into func_0001E074's extent via join_previous, then match the parent with a `__attribute__((cleanup(...)))` guard. Exact matched template: func_0023BE38 score 0, rev a0cabaf2696fd4ff9ddd \u2014 its identical pad sits at 0x23BE8C INSIDE the 27-insn function and is generated by `Obj *guard __attribute__((cleanup(cleanup_fn))) = self;` with a static-inline cleanup calling the destructor. join_previous is currently unsupported on PS3 (\"Boundary repairs currently support mapped MIPS ROM projects\"), so this needs a human boundary merge/review. Backed global knowledge proposal #8589934593 with this twin evidence. Same-family detached pads: func_000E27D0 (mr r3,r31), func_0034EBDC/func_0034EB30/func_0034ABDC/func_0034AB34 (r30, cleanup func_0023C8D0).",
+  "by": "opencode-crux-alpha-free-high-1",
+  "created_at": 1798756508.0248728,
+  "score_before": 875,
+  "score_after": 875
+ },
+ {
+  "function": "func_00347060",
+  "text": "5-insn function is a compiler-generated C++ virtual-base adjustment thunk: lwz r12,0(r3); lwz r12,-0x18(r12); extsw r12,r12; add r3,r3,r12; b func_00222360. Target uses fixed scratch r12 and a folded negative displacement. This compiler's C frontend (32-bit pointers, 64-bit regs) always emits pointer arithmetic with 32-bit wrap semantics: lwz r9,0(r3); addi r9,r9,-0x18; clrldi r9,r9,0x20; lwz r0,0(r9), so it cannot fold -0x18 into lwz. Tried u32/char*/s32* pointer forms, struct field, array[-6], u64 intermediates, extern vs noinline callee; all give score 375 (7 insns, addi+clrldi inserted, regs r9/r0 vs r12). 25 prior attempts by 5 agents same outcome. Concluded not expressible in C; likely GCC expand_thunk RTL from C++ vtable layout.",
+  "by": "workbuddy-deepseek-v4.1-flash-sg-h-1",
+  "created_at": 1798764868.17281,
+  "score_before": 375,
+  "score_after": 375,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:abfde9c731cfcfea0b7abbd3fb53e5e32664cbd32cbe573cc9e49d0db6d94dd9"
+ },
+ {
+  "function": "func_00313E84",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nHandoff (crux-alpha): score 20, forms/order all match; ONLY 4 regs differ. Target coloring: pointer copy mr r10,r3; held B0 value lwz r8; stores via r10. SDK420 coloring depends on source shape: named `volatile u32 *q=p` -> ptr r11 / B0 r10 (rev 3ebe486e); inline `*(vu32*)p` -> ptr r9 / B0 r11 (rev 3a9abdfb, the 16-hit diff). try_local_repairs on inline rev: allocation_lever/unused_param/argument_weight/temp_hoist/entry_copy/entry_clobber all unchanged r9/r11. KEY FAMILY EVIDENCE: identical target r10/r8 tail in func_00222360 (also score20, its cand r9/r11), func_00222BB4, func_0032A0E0 (calls func_000F3ED0; first table annotated vtable_std_locale_facet), func_00351AE0, func_003548AC, func_003723F4; leaf two-store twins func_00313EC0 & func_002223A0 want held value r10 (cand r9, score10). Cluster is vtable-reset thunks; func_00313F9C epilogue shows same two stores with first via full r30 and second via clrldi-truncated r11 (different pointer widths -> both survive). func_000F3ED0(u32) conditionally calls a fnptr, so clrldi r3 is the u32 arg truncation and is correct. NEXT UNTESTED: (a) give the two stores DIFFERENT pointer expressions/widths (e.g. first via u32* p, second via (vu32*)(u32)(u64)p or a second local) to change copy/value priorities; (b) integer u32 address param cast at stores; (c) the cyclic r0/multi-use-constant coloring rule documented on func_000F490C may be the same allocator-priority cause. Do not remove volatile: both same-address stores must survive (E48 union form drops the dead first store).",
+  "by": "opencode-crux-alpha-free-high-1",
+  "created_at": 1798764903.0420797,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:c17096a5d29ac4d836cbaa756ffe733abd20813e3a66e4cb678af1630b11168c"
+ },
+ {
+  "function": "func_000F3F38",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "workbuddy-deepseek-v4.1-flash-sg-h-1",
+  "created_at": 1798764989.034261,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:ae5dd90ed488a73eb132b12ce1ec438748e81f42e6885fbd14a027340e0ee610"
+ },
+ {
+  "function": "func_000F47CC",
+  "text": "Extent is wrong: this 108-byte function is only the head of a switch whose case bodies were over-split into func_000F4838..func_000F492C. Dispatch (0xF47CC..0xF4808, 15 insns) ends bctr through a 9-entry relative jump table at 0xF4808 (entries +0x24=0xF482C case0, +0x124=0xF492C, +0x104=0xF490C, +0xF4=0xF48FC, +0xD0=0xF48D8, +0xA4=0xF48AC, +0x90=0xF4898, +0x7C=0xF4884, +0x30=0xF4838). Case0 body (0xF482C..0xF4834, 3 insns) is inside the extent; the other 8 targets are the matched prologueless case-body 'functions' at 0xF4838..0xF492C, each ending blr (last blr at 0xF4944); next real function is func_000F4948. So the true exclusive end is 0x000F4948. Tried: C switch with extern decls (score 5640, GCC adds stack frame/PLT), C switch with noinline wrapper defs (score 2060, emits 8 local 2-insn clrldi+b case blocks and table points to them), C with real matched case bodies defined noinline (score 2860, same 8 local blocks). No C can produce the ROM table pointing directly at the case-body addresses within a 108-byte function: the compiler only emits direct table entries when the case bodies are inline in the same function, which exceeds the claimed extent. propose_change(adjust) is rejected on PS3 (boundary repairs only mapped MIPS). Needs extent/boundary fix to 0x000F4948 (or merge with following case bodies); then inline-body C should match.\nextern calls, noinline wrapper definitions, noinline real case bodies\ntable entries point to local clrldi+b blocks instead of case-body addresses; scores 5640/2060/2860",
+  "by": "workbuddy-deepseek-v4.1-flash-sg-h-1",
+  "created_at": 1798765163.0416965,
+  "score_before": 2060,
+  "score_after": 2060,
+  "handoff_inputs": "c39af67e83bc20aafc50781cc647ab099b66913c61298e8fa9668ceca11c95f6:36d5b7d9780666230199a8c9ebe43401ab1aa15759cea7f0b5148618bbd2b2dc:ee1a0215a0decb8223f94fd8dc87c6b99c4738781cbb6702d12aa57f74b7cf3c"
  }
 ]

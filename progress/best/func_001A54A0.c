@@ -5,7 +5,7 @@ typedef struct {
     f32 out_tan;
 } Keyframe;
 
-f32 func_001A54A0(Keyframe *k0, Keyframe *k1, f32 t) {
+f32 func_001A54A0(Keyframe *k0, Keyframe *k1, f32 unused_parameter, f32 t) {
     if (k0 == k1) {
         return k0->v;
     }

@@ -20,10 +20,10 @@ typedef struct { f32 x,y,z,w; } Vec4;
 Vec4 *func_0015230C(Vec4 *out, const Vec4 *a, const Vec4 *b, f32 t) {
     if (out && a && b) {
         if (__builtin_fabsf(t) < 0.00001f) {
-            out->x = a->x;
-            out->y = a->y;
             out->z = a->z;
             out->w = a->w;
+            out->x = a->x;
+            out->y = a->y;
         } else {
             out->x = t * (b->x - a->x) + a->x;
             out->y = t * (b->y - a->y) + a->y;

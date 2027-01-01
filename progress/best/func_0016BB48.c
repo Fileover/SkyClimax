@@ -19,15 +19,17 @@ void func_0016BC0C(s32 idx) {
 extern void func_001496C4(void *);
 extern void func_0014B514(void *);
 void func_0016BB48(s32 cmd, s32 arg) {
-    if (cmd == 1) {
-        if (arg == 0xFFFF) {
-            func_001496C4(g_item_manager + 0x14);
-            func_001496C4(g_item_manager + 0x6c);
-        }
-    } else if (cmd == 0) {
+    if (cmd != 1) {
+        if (cmd == 0) {
         if (arg == 0xFFFF) {
             func_0014B514(g_item_manager + 0x6c);
             func_0014B514(g_item_manager + 0x14);
+        }
+    }
+    } else {
+        if (arg == 0xFFFF) {
+            func_001496C4(g_item_manager + 0x14);
+            func_001496C4(g_item_manager + 0x6c);
         }
     }
 }
